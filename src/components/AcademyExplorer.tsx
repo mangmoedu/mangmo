@@ -38,7 +38,6 @@ function toggleSelection<T>(list: T[], value: T): T[] {
 
 interface AcademyExplorerProps {
   academies: Academy[];
-  source: 'supabase' | 'sample';
 }
 
 function FilterRow({ label, children }: { label: string; children: ReactNode }) {
@@ -105,7 +104,7 @@ function EmptyState({ shuttle, onReset }: { shuttle: ShuttleFilter; onReset: () 
 }
 
 /** 메인 탐색 화면 — 검색·필터 · 목록/지도 전환 · 상세 시트 · 제보 모달 */
-export default function AcademyExplorer({ academies, source }: AcademyExplorerProps) {
+export default function AcademyExplorer({ academies }: AcademyExplorerProps) {
   const [filter, setFilter] = useState<FilterState>(DEFAULT_FILTER);
   const [view, setView] = useState<ViewMode>('list');
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -271,63 +270,13 @@ export default function AcademyExplorer({ academies, source }: AcademyExplorerPr
 
       <main className="mx-auto w-full max-w-5xl px-4 pb-[calc(env(safe-area-inset-bottom,0px)+3rem)] pt-4 sm:px-6 sm:pt-6">
         {/* 히어로 요약 */}
-        <section className="relative overflow-hidden rounded-3xl bg-navy-800 px-5 py-5 text-white shadow-card sm:px-7 sm:py-6">
+        <section className="relative overflow-hidden rounded-3xl bg-navy-800 px-5 py-4 text-white shadow-card sm:px-7 sm:py-5">
           <div className="pointer-events-none absolute -right-10 -top-12 h-40 w-40 rounded-full bg-forest-500/30 blur-2xl" aria-hidden="true" />
           <div className="pointer-events-none absolute -bottom-16 left-10 h-36 w-36 rounded-full bg-forest-400/20 blur-2xl" aria-hidden="true" />
           <div className="relative">
-            <div className="flex flex-wrap items-center gap-2">
-              <span
-                className={`inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-semibold ${
-                  source === 'sample'
-                    ? 'bg-amber-400/20 text-amber-100'
-                    : 'bg-forest-400/25 text-forest-100'
-                }`}
-              >
-                {source === 'sample' ? '샘플 데이터 미리보기' : '실데이터 연결됨'}
-              </span>
-              <span className="text-[11px] text-white/60">출처 · 나이스 교육정보 개방포털</span>
-            </div>
-
-            <p className="mt-3 text-lg font-bold leading-snug sm:text-xl">
-              우리 동네 학원, 공식 수강료부터 후기까지 한곳에서
+            <p className="text-lg font-bold leading-snug sm:text-xl">
+              우리 동네 학원, 수강료부터 후기까지 한곳에서
             </p>
-            {source === 'sample' && (
-              <p className="mt-1 max-w-2xl text-[13px] leading-relaxed text-white/70 sm:text-sm">
-                지금은 실제 나이스 데이터 샘플 {academies.length}곳으로 보여드려요. Supabase를 연결하면
-                수집한 전체 학원 데이터로 자동 전환돼요.
-              </p>
-            )}
-
-            <dl className="mt-4 flex flex-wrap items-baseline gap-x-6 gap-y-2">
-              <div className="flex items-baseline gap-1.5">
-                <dt className="text-xs text-white/60">학원·교습소</dt>
-                <dd className="text-xl font-extrabold text-white">
-                  {formatCount(filtered.length)}
-                  <span className="ml-0.5 text-xs font-medium text-white/60">곳</span>
-                </dd>
-              </div>
-              <div className="flex items-baseline gap-1.5">
-                <dt className="text-xs text-white/60">구·군</dt>
-                <dd className="text-xl font-extrabold text-white">
-                  {formatCount(zones.length)}
-                  <span className="ml-0.5 text-xs font-medium text-white/60">개</span>
-                </dd>
-              </div>
-              <div className="flex items-baseline gap-1.5">
-                <dt className="text-xs text-white/60">과목</dt>
-                <dd className="text-xl font-extrabold text-white">
-                  {formatCount(subjects.length)}
-                  <span className="ml-0.5 text-xs font-medium text-white/60">개</span>
-                </dd>
-              </div>
-              <div className="flex items-baseline gap-1.5">
-                <dt className="text-xs text-white/60">연령</dt>
-                <dd className="text-xl font-extrabold text-white">
-                  {formatCount(ages.length)}
-                  <span className="ml-0.5 text-xs font-medium text-white/60">구간</span>
-                </dd>
-              </div>
-            </dl>
           </div>
         </section>
 

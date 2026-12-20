@@ -5,7 +5,7 @@ import { getAcademies } from '@/lib/academies';
 export const dynamic = 'force-dynamic';
 
 export default async function HomePage() {
-  const { academies, source } = await getAcademies();
+  const { academies } = await getAcademies();
 
-  return <AcademyExplorer academies={academies} source={source} />;
+  return <AcademyExplorer academies={academies} />;
 }
