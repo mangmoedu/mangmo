@@ -1,6 +1,13 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
+import {
+  AGE_OPTIONS,
+  ageMeta,
+  getAcademyAges,
+  type AgeKey,
+  type AgeOption,
+} from '@/lib/ages';
 import { DAEGU_ZONES, INSTAGRAM_URL, SHUTTLE_FILTER_OPTIONS } from '@/lib/constants';
 import { DEFAULT_FILTER, filterAcademies, type FilterState } from '@/lib/filter';
 import {
@@ -22,6 +29,11 @@ import { ListIcon, MapPinIcon, SearchIcon, XIcon } from './Icons';
 const PAGE_SIZE = 60;
 
 type ViewMode = 'list' | 'map';
+
+/** 다중 선택 토글: 이미 선택돼 있으면 빼고, 없으면 더한다. (결과가 비면 자동으로 '전체') */
+function toggleSelection<T>(list: T[], value: T): T[] {
+  return list.includes(value) ? list.filter((item) => item !== value) : [...list, value];
+}
 
 interface AcademyExplorerProps {
   academies: Academy[];
@@ -118,18 +130,40 @@ export default function AcademyExplorer({ academies, source }: AcademyExplorerPr
     return SUBJECT_OPTIONS.filter((subject) => present.has(subject.key));
   }, [academies]);
 
-  const activeSubject =
-    filter.subject === 'all' ? null : subjects.find((s) => s.key === filter.subject) ?? subjectMeta(filter.subject);
+  const ages = useMemo<AgeOption[]>(() => {
+    const present = new Set<AgeKey>();
+    for (const academy of academies) {
+      for (const key of getAcademyAges(academy)) present.add(key);
+    }
+    return AGE_OPTIONS.filter((age) => present.has(age.key));
+  }, [academies]);
+
+  const selectedSubjects = useMemo(
+    () => filter.subjects.map((key) => subjects.find((s) => s.key === key) ?? subjectMeta(key)),
+    [filter.subjects, subjects],
+  );
+  const selectedAges = useMemo(() => filter.ages.map(ageMeta), [filter.ages]);
 
   const filtered = useMemo(() => filterAcademies(academies, filter), [academies, filter]);
   const visible = useMemo(() => filtered.slice(0, visibleCount), [filtered, visibleCount]);
 
   useEffect(() => {
     setVisibleCount(PAGE_SIZE);
-  }, [filter.query, filter.zone, filter.subject, filter.shuttle]);
+  }, [filter.query, filter.zones, filter.subjects, filter.ages, filter.shuttle]);
 
   const updateFilter = useCallback((patch: Partial<FilterState>) => {
     setFilter((prev) => ({ ...prev, ...patch }));
+  }, []);
+
+  // 구·군 / 과목 / 연령: 다중 선택 토글 (선택이 0개가 되면 빈 배열 = 전체)
+  const toggleZone = useCallback((zone: string) => {
+    setFilter((prev) => ({ ...prev, zones: toggleSelection(prev.zones, zone) }));
+  }, []);
+  const toggleSubject = useCallback((subject: SubjectKey) => {
+    setFilter((prev) => ({ ...prev, subjects: toggleSelection(prev.subjects, subject) }));
+  }, []);
+  const toggleAge = useCallback((age: AgeKey) => {
+    setFilter((prev) => ({ ...prev, ages: toggleSelection(prev.ages, age) }));
   }, []);
 
   const resetFilter = useCallback(() => {
@@ -154,8 +188,9 @@ export default function AcademyExplorer({ academies, source }: AcademyExplorerPr
 
   const hasActiveFilter =
     filter.query.trim() !== '' ||
-    filter.zone !== 'all' ||
-    filter.subject !== 'all' ||
+    filter.zones.length > 0 ||
+    filter.subjects.length > 0 ||
+    filter.ages.length > 0 ||
     filter.shuttle !== 'all';
 
   return (
@@ -184,11 +219,12 @@ export default function AcademyExplorer({ academies, source }: AcademyExplorerPr
             <p className="mt-3 text-lg font-bold leading-snug sm:text-xl">
               우리 동네 학원, 공식 수강료부터 후기까지 한곳에서
             </p>
-            <p className="mt-1 max-w-2xl text-[13px] leading-relaxed text-white/70 sm:text-sm">
-              {source === 'sample'
-                ? `지금은 실제 나이스 데이터 샘플 ${academies.length}곳으로 보여드려요. Supabase를 연결하면 수집한 전체 학원 데이터로 자동 전환돼요.`
-                : '나이스에서 수집한 학원·교습소의 공식 수강료와 위치, 차량 정보와 학부모 후기를 확인하세요.'}
-            </p>
+            {source === 'sample' && (
+              <p className="mt-1 max-w-2xl text-[13px] leading-relaxed text-white/70 sm:text-sm">
+                지금은 실제 나이스 데이터 샘플 {academies.length}곳으로 보여드려요. Supabase를 연결하면
+                수집한 전체 학원 데이터로 자동 전환돼요.
+              </p>
+            )}
 
             <dl className="mt-4 flex flex-wrap items-baseline gap-x-6 gap-y-2">
               <div className="flex items-baseline gap-1.5">
@@ -210,6 +246,13 @@ export default function AcademyExplorer({ academies, source }: AcademyExplorerPr
                 <dd className="text-xl font-extrabold text-white">
                   {formatCount(subjects.length)}
                   <span className="ml-0.5 text-xs font-medium text-white/60">개</span>
+                </dd>
+              </div>
+              <div className="flex items-baseline gap-1.5">
+                <dt className="text-xs text-white/60">연령</dt>
+                <dd className="text-xl font-extrabold text-white">
+                  {formatCount(ages.length)}
+                  <span className="ml-0.5 text-xs font-medium text-white/60">구간</span>
                 </dd>
               </div>
             </dl>
@@ -247,14 +290,18 @@ export default function AcademyExplorer({ academies, source }: AcademyExplorerPr
 
           <div className="mt-2 space-y-1">
             <FilterRow label="구·군">
-              <Chip active={filter.zone === 'all'} onClick={() => updateFilter({ zone: 'all' })}>
+              <Chip
+                active={filter.zones.length === 0}
+                onClick={() => updateFilter({ zones: [] })}
+                title="전체 구·군 보기 (선택 해제)"
+              >
                 전체
               </Chip>
               {zones.map((zone) => (
                 <Chip
                   key={zone}
-                  active={filter.zone === zone}
-                  onClick={() => updateFilter({ zone })}
+                  active={filter.zones.includes(zone)}
+                  onClick={() => toggleZone(zone)}
                 >
                   {zone}
                 </Chip>
@@ -262,15 +309,19 @@ export default function AcademyExplorer({ academies, source }: AcademyExplorerPr
             </FilterRow>
 
             <FilterRow label="과목">
-              <Chip active={filter.subject === 'all'} onClick={() => updateFilter({ subject: 'all' })}>
+              <Chip
+                active={filter.subjects.length === 0}
+                onClick={() => updateFilter({ subjects: [] })}
+                title="전체 과목 보기 (선택 해제)"
+              >
                 전체
               </Chip>
               {subjects.map((subject) => (
                 <Chip
                   key={subject.key}
-                  active={filter.subject === subject.key}
+                  active={filter.subjects.includes(subject.key)}
                   title={subject.description}
-                  onClick={() => updateFilter({ subject: subject.key })}
+                  onClick={() => toggleSubject(subject.key)}
                 >
                   <span className={`h-2 w-2 rounded-full ${subject.dotClass}`} aria-hidden="true" />
                   {subject.label}
@@ -278,10 +329,46 @@ export default function AcademyExplorer({ academies, source }: AcademyExplorerPr
               ))}
             </FilterRow>
 
-            {activeSubject && (
-              <p className="px-1 pt-0.5 text-[11px] leading-relaxed text-navy-400">
-                <span className="font-semibold text-navy-500">{activeSubject.label}</span> ·{' '}
-                {activeSubject.description}
+            {selectedSubjects.length > 0 && (
+              <p className="flex flex-wrap gap-x-3 gap-y-0.5 px-1 pt-0.5 text-[11px] leading-relaxed text-navy-400">
+                {selectedSubjects.map((subject) => (
+                  <span key={subject.key}>
+                    <span className="font-semibold text-navy-500">{subject.label}</span> ·{' '}
+                    {subject.description}
+                  </span>
+                ))}
+              </p>
+            )}
+
+            <FilterRow label="연령">
+              <Chip
+                active={filter.ages.length === 0}
+                onClick={() => updateFilter({ ages: [] })}
+                title="전체 연령 보기 (선택 해제)"
+              >
+                전체
+              </Chip>
+              {ages.map((age) => (
+                <Chip
+                  key={age.key}
+                  active={filter.ages.includes(age.key)}
+                  title={age.description}
+                  onClick={() => toggleAge(age.key)}
+                >
+                  <span className={`h-2 w-2 rounded-full ${age.dotClass}`} aria-hidden="true" />
+                  {age.label}
+                </Chip>
+              ))}
+            </FilterRow>
+
+            {selectedAges.length > 0 && (
+              <p className="flex flex-wrap gap-x-3 gap-y-0.5 px-1 pt-0.5 text-[11px] leading-relaxed text-navy-400">
+                {selectedAges.map((age) => (
+                  <span key={age.key}>
+                    <span className="font-semibold text-navy-500">{age.label}</span> ·{' '}
+                    {age.description}
+                  </span>
+                ))}
               </p>
             )}
 

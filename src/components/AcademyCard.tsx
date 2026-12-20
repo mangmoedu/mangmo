@@ -1,3 +1,4 @@
+import { getAcademyAges, ageMeta } from '@/lib/ages';
 import { SHUTTLE_META } from '@/lib/constants';
 import { tuitionRange } from '@/lib/format';
 import { getAcademySubjects, subjectMeta } from '@/lib/subjects';
@@ -11,6 +12,7 @@ interface AcademyCardProps {
 /** 목록 보기의 학원 카드 — 누르면 상세 시트가 열립니다. */
 export default function AcademyCard({ academy, onOpen }: AcademyCardProps) {
   const subjects = getAcademySubjects(academy).map(subjectMeta);
+  const ages = getAcademyAges(academy).map(ageMeta);
   const shuttle = SHUTTLE_META[academy.shuttleBus];
   const range = tuitionRange(academy.tuition);
   const location = [academy.zone, academy.dong].filter(Boolean).join(' ');
@@ -48,6 +50,20 @@ export default function AcademyCard({ academy, onOpen }: AcademyCardProps) {
       <span className="block text-[13px] leading-relaxed text-navy-500">
         {[location, courseText].filter(Boolean).join(' · ') || '위치 정보 없음'}
       </span>
+
+      {ages.length > 0 && (
+        <span className="flex flex-wrap items-center gap-1">
+          {ages.map((age) => (
+            <span
+              key={age.key}
+              className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-semibold ${age.badgeClass}`}
+            >
+              <span className={`h-1.5 w-1.5 rounded-full ${age.dotClass}`} aria-hidden />
+              {age.label}
+            </span>
+          ))}
+        </span>
+      )}
 
       <span className="mt-auto flex w-full flex-wrap items-center justify-between gap-2 pt-2">
         <span className="text-sm font-semibold text-forest-700">

@@ -1,5 +1,6 @@
 'use client';
 
+import { ageMeta, getAcademyAges } from '@/lib/ages';
 import { realmMeta, SHUTTLE_META } from '@/lib/constants';
 import {
   formatCount,
@@ -35,6 +36,7 @@ function InfoRow({ term, value }: { term: string; value: string }) {
 export default function AcademyDetailSheet({ academy, onClose, onReport }: AcademyDetailSheetProps) {
   const realm = realmMeta(academy.realm);
   const subjects = getAcademySubjects(academy).map(subjectMeta);
+  const ages = getAcademyAges(academy).map(ageMeta);
   const shuttle = SHUTTLE_META[academy.shuttleBus];
   const phone = telHref(academy.tel);
   const naverMapUrl = naverMapSearchUrl(academy.name, academy.zone);
@@ -98,6 +100,21 @@ export default function AcademyDetailSheet({ academy, onClose, onReport }: Acade
             </span>
           ))}
         </div>
+
+        {ages.length > 0 && (
+          <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+            <span className="text-[11px] font-semibold text-navy-400">연령</span>
+            {ages.map((age) => (
+              <span
+                key={age.key}
+                className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold ${age.badgeClass}`}
+              >
+                <span className={`h-1.5 w-1.5 rounded-full ${age.dotClass}`} aria-hidden="true" />
+                {age.label}
+              </span>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* 본문 */}

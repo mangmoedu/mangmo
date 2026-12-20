@@ -123,7 +123,14 @@ export async function getAcademies(): Promise<AcademiesResult> {
       const supabase = createClient(
         process.env.NEXT_PUBLIC_SUPABASE_URL as string,
         process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY as string,
-        { auth: { persistSession: false, autoRefreshToken: false } },
+        {
+          auth: { persistSession: false, autoRefreshToken: false },
+          // Next.js(Vercel) Data Cache에 Supabase 응답이 묶이지 않도록 항상 no-store로 요청한다.
+          // DB 변경(달서구 보정·차량 제보·후기 등)이 배포 환경에서도 즉시 반영된다.
+          global: {
+            fetch: (input, init) => fetch(input, { ...init, cache: 'no-store' }),
+          },
+        },
       );
 
       const rows: AcademyRow[] = [];
