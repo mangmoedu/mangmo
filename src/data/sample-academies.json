@@ -1,0 +1,2310 @@
+[
+ {
+  "id": "9798",
+  "name": "11월의영광영어교습소",
+  "zone": "수성구",
+  "dong": "만촌동",
+  "insti": "교습소",
+  "realm": "exam",
+  "realmLabel": "입시·보습",
+  "realmOfficial": "입시.검정 및 보습",
+  "ord": "보통교과",
+  "course": "보습",
+  "courseList": "고등",
+  "status": "개원",
+  "capacity": 16,
+  "tuitionOpen": true,
+  "tuition": [
+   {
+    "label": "고등",
+    "price": 300000
+   },
+   {
+    "label": "중등",
+    "price": 250000
+   },
+   {
+    "label": "고등",
+    "price": 400000
+   },
+   {
+    "label": "중등",
+    "price": 350000
+   }
+  ],
+  "addrRoad": "대구광역시 수성구 달구벌대로528길 3",
+  "addrDetail": "2층 (만촌동)",
+  "addrFull": "대구광역시 수성구 달구벌대로528길 3, 2층 (만촌동)",
+  "zip": "42068",
+  "tel": "053-741-1139",
+  "estbl": "20090911",
+  "reg": "20090911",
+  "load": "20250907",
+  "lat": 35.856113,
+  "lng": 128.65045
+ },
+ {
+  "id": "3000016874",
+  "name": "3030영어교습소",
+  "zone": "수성구",
+  "dong": "신매동",
+  "insti": "교습소",
+  "realm": "exam",
+  "realmLabel": "입시·보습",
+  "realmOfficial": "입시.검정 및 보습",
+  "ord": "보통교과",
+  "course": "보습",
+  "courseList": "파닉스(초등)",
+  "status": "개원",
+  "capacity": 35,
+  "tuitionOpen": true,
+  "tuition": [
+   {
+    "label": "파닉스(초등)",
+    "price": 190000
+   },
+   {
+    "label": "초등A",
+    "price": 200000
+   },
+   {
+    "label": "초등B",
+    "price": 210000
+   },
+   {
+    "label": "초등C",
+    "price": 230000
+   },
+   {
+    "label": "중등A",
+    "price": 270000
+   },
+   {
+    "label": "중등B",
+    "price": 280000
+   }
+  ],
+  "addrRoad": "대구광역시 수성구 달구벌대로650길 29",
+  "addrDetail": "상가112동 101호 (신매동, 신화빌라트)",
+  "addrFull": "대구광역시 수성구 달구벌대로650길 29, 상가112동 101호 (신매동, 신화빌라트)",
+  "zip": "42276",
+  "tel": null,
+  "estbl": "20180305",
+  "reg": "20180305",
+  "load": "20250420",
+  "lat": 35.835597,
+  "lng": 128.709963
+ },
+ {
+  "id": "3000010526",
+  "name": "Andante피아노교습소",
+  "zone": "수성구",
+  "dong": "범어동",
+  "insti": "교습소",
+  "realm": "art",
+  "realmLabel": "예능",
+  "realmOfficial": "예능(대)",
+  "ord": "예능(중)",
+  "course": "음악",
+  "courseList": "초급, 중급",
+  "status": "개원",
+  "capacity": 12,
+  "tuitionOpen": true,
+  "tuition": [
+   {
+    "label": "초급, 중급",
+    "price": 100000
+   },
+   {
+    "label": "초급, 중급",
+    "price": 120000
+   },
+   {
+    "label": "고급",
+    "price": 130000
+   }
+  ],
+  "addrRoad": "대구광역시 수성구 달구벌대로489길 61-12",
+  "addrDetail": "1층 (범어동)",
+  "addrFull": "대구광역시 수성구 달구벌대로489길 61-12, 1층 (범어동)",
+  "zip": "706820",
+  "tel": "053-621-8900",
+  "estbl": "20110729",
+  "reg": "20110729",
+  "load": "20261025",
+  "lat": 35.860412,
+  "lng": 128.633862
+ },
+ {
+  "id": "3000014798",
+  "name": "G스즈키바이올린교습소",
+  "zone": "수성구",
+  "dong": "범어동",
+  "insti": "교습소",
+  "realm": "art",
+  "realmLabel": "예능",
+  "realmOfficial": "예능(대)",
+  "ord": "예능(중)",
+  "course": "음악",
+  "courseList": "초급",
+  "status": "개원",
+  "capacity": 36,
+  "tuitionOpen": true,
+  "tuition": [
+   {
+    "label": "초급",
+    "price": 139000
+   },
+   {
+    "label": "초급",
+    "price": 147000
+   },
+   {
+    "label": "중급",
+    "price": 154000
+   },
+   {
+    "label": "중급",
+    "price": 163000
+   },
+   {
+    "label": "고급",
+    "price": 189000
+   },
+   {
+    "label": "고급",
+    "price": 200000
+   }
+  ],
+  "addrRoad": "대구광역시 수성구 청호로 370",
+  "addrDetail": "108동 201호 (범어동,장원아파트상가)",
+  "addrFull": "대구광역시 수성구 청호로 370, 108동 201호 (범어동,장원아파트상가)",
+  "zip": "42082",
+  "tel": "053-751-3888",
+  "estbl": "20160303",
+  "reg": "20160303",
+  "load": "20231018",
+  "lat": 35.851001,
+  "lng": 128.639451
+ },
+ {
+  "id": "3000012327",
+  "name": "Rems영어교습소",
+  "zone": "수성구",
+  "dong": "수성동3가",
+  "insti": "교습소",
+  "realm": "intl",
+  "realmLabel": "국제화",
+  "realmOfficial": "국제화",
+  "ord": "외국어",
+  "course": "실용외국어(유아/초·중·고)",
+  "courseList": "실용외국어",
+  "status": "개원",
+  "capacity": 5,
+  "tuitionOpen": false,
+  "tuition": [
+   {
+    "label": "실용외국어",
+    "price": 300000
+   }
+  ],
+  "addrRoad": "대구광역시 수성구 청솔로 125",
+  "addrDetail": "1층 일부 (수성동3가)",
+  "addrFull": "대구광역시 수성구 청솔로 125, 1층 일부 (수성동3가)",
+  "zip": "706833",
+  "tel": "053-741-0556",
+  "estbl": "20130705",
+  "reg": "20130705",
+  "load": "20231018",
+  "lat": 35.857854,
+  "lng": 128.621101
+ },
+ {
+  "id": "9308",
+  "name": "경동뮤엠영어교습소",
+  "zone": "수성구",
+  "dong": "범어동",
+  "insti": "교습소",
+  "realm": "intl",
+  "realmLabel": "국제화",
+  "realmOfficial": "국제화",
+  "ord": "외국어",
+  "course": "실용외국어(유아/초·중·고)",
+  "courseList": "문해력a",
+  "status": "개원",
+  "capacity": 152,
+  "tuitionOpen": true,
+  "tuition": [
+   {
+    "label": "문해력a",
+    "price": 50000
+   },
+   {
+    "label": "문해력b",
+    "price": 70000
+   },
+   {
+    "label": "문해력c",
+    "price": 100000
+   },
+   {
+    "label": "초급A",
+    "price": 200000
+   },
+   {
+    "label": "초급B",
+    "price": 220000
+   },
+   {
+    "label": "초급C",
+    "price": 250000
+   },
+   {
+    "label": "중급A",
+    "price": 300000
+   },
+   {
+    "label": "중급B",
+    "price": 400000
+   },
+   {
+    "label": "중급C",
+    "price": 280000
+   },
+   {
+    "label": "초급D",
+    "price": 180000
+   }
+  ],
+  "addrRoad": "대구광역시 수성구 청호로 370",
+  "addrDetail": "상가 108동 202호(범어동, 장원아파트)",
+  "addrFull": "대구광역시 수성구 청호로 370, 상가 108동 202호(범어동, 장원아파트)",
+  "zip": "706822",
+  "tel": "053-215-0553",
+  "estbl": "20090715",
+  "reg": "20090715",
+  "load": "20261122",
+  "lat": 35.851001,
+  "lng": 128.639451
+ },
+ {
+  "id": "3000015507",
+  "name": "1등급국어논술교습소",
+  "zone": "달서구",
+  "dong": "용산동",
+  "insti": "교습소",
+  "realm": "exam",
+  "realmLabel": "입시·보습",
+  "realmOfficial": "입시.검정 및 보습",
+  "ord": "보통교과",
+  "course": "보습",
+  "courseList": "국어(중등)",
+  "status": "개원",
+  "capacity": 56,
+  "tuitionOpen": true,
+  "tuition": [
+   {
+    "label": "국어(중등)",
+    "price": 170000
+   },
+   {
+    "label": "국어(고등)",
+    "price": 200000
+   },
+   {
+    "label": "국어(고등)",
+    "price": 230000
+   },
+   {
+    "label": "국어(중등)",
+    "price": 200000
+   },
+   {
+    "label": "국어(고등)",
+    "price": 250000
+   },
+   {
+    "label": "국어(고등)",
+    "price": 270000
+   },
+   {
+    "label": "국어(고등)",
+    "price": 300000
+   }
+  ],
+  "addrRoad": "대구광역시 달서구 용산로 160",
+  "addrDetail": "상가동 303호 (용산동, 우방죽전타운)",
+  "addrFull": "대구광역시 달서구 용산로 160, 상가동 303호 (용산동, 우방죽전타운)",
+  "zip": "42634",
+  "tel": "0507-1380-9877",
+  "estbl": "20161128",
+  "reg": "20161128",
+  "load": "20260927",
+  "lat": 35.849864,
+  "lng": 128.531297
+ },
+ {
+  "id": "3000017907",
+  "name": "3030영어교습소",
+  "zone": "달서구",
+  "dong": "본리동",
+  "insti": "교습소",
+  "realm": "exam",
+  "realmLabel": "입시·보습",
+  "realmOfficial": "입시.검정 및 보습",
+  "ord": "보통교과",
+  "course": "보습",
+  "courseList": "영어(초등)1",
+  "status": "개원",
+  "capacity": 40,
+  "tuitionOpen": true,
+  "tuition": [
+   {
+    "label": "영어(초등)1",
+    "price": 195000
+   },
+   {
+    "label": "영어(초등)2",
+    "price": 185000
+   },
+   {
+    "label": "영어(중등)1",
+    "price": 205000
+   },
+   {
+    "label": "영어(중등)2",
+    "price": 230000
+   },
+   {
+    "label": "영어(중등)3",
+    "price": 250000
+   },
+   {
+    "label": "영어(초등)3",
+    "price": 205000
+   },
+   {
+    "label": "영어(초등)4",
+    "price": 200000
+   },
+   {
+    "label": "영어(초등)5",
+    "price": 220000
+   }
+  ],
+  "addrRoad": "대구광역시 달서구 장기로 167",
+  "addrDetail": "223동 212호 (본리동, 성당 래미안 이편한세상)",
+  "addrFull": "대구광역시 달서구 장기로 167, 223동 212호 (본리동, 성당 래미안 이편한세상)",
+  "zip": "42675",
+  "tel": null,
+  "estbl": "20190422",
+  "reg": "20190422",
+  "load": "20250706",
+  "lat": 35.843025,
+  "lng": 128.541891
+ },
+ {
+  "id": "2000006415",
+  "name": "가율피아노교습소",
+  "zone": "달서구",
+  "dong": "도원동",
+  "insti": "교습소",
+  "realm": "art",
+  "realmLabel": "예능",
+  "realmOfficial": "예능(대)",
+  "ord": "예능(중)",
+  "course": "음악",
+  "courseList": "피아노(중급)3",
+  "status": "개원",
+  "capacity": 28,
+  "tuitionOpen": true,
+  "tuition": [
+   {
+    "label": "피아노(중급)3",
+    "price": 100000
+   },
+   {
+    "label": "피아노(고급)3",
+    "price": 120000
+   },
+   {
+    "label": "피아노(초급)1",
+    "price": 110000
+   },
+   {
+    "label": "피아노(초급)2",
+    "price": 100000
+   },
+   {
+    "label": "피아노(중급)1",
+    "price": 120000
+   },
+   {
+    "label": "피아노(중급)2",
+    "price": 110000
+   },
+   {
+    "label": "피아노(고급)1",
+    "price": 140000
+   },
+   {
+    "label": "피아노(고급)2",
+    "price": 130000
+   },
+   {
+    "label": "피아노(고급)4",
+    "price": 100000
+   }
+  ],
+  "addrRoad": "대구광역시 달서구 도원로 48",
+  "addrDetail": "대곡주공상가 6동203호 2층 (도원동)",
+  "addrFull": "대구광역시 달서구 도원로 48, 대곡주공상가 6동203호 2층 (도원동)",
+  "zip": "704802",
+  "tel": "053-638-2722",
+  "estbl": "19960911",
+  "reg": "19960911",
+  "load": "20260802",
+  "lat": 35.805711,
+  "lng": 128.535147
+ },
+ {
+  "id": "3000020616",
+  "name": "그리러온나미술교습소",
+  "zone": "달서구",
+  "dong": "성당동",
+  "insti": "교습소",
+  "realm": "art",
+  "realmLabel": "예능",
+  "realmOfficial": "예능(대)",
+  "ord": "예능(중)",
+  "course": "미술",
+  "courseList": "미술(고급A)",
+  "status": "개원",
+  "capacity": 42,
+  "tuitionOpen": true,
+  "tuition": [
+   {
+    "label": "미술(고급A)",
+    "price": 100000
+   },
+   {
+    "label": "미술(고급B)",
+    "price": 140000
+   },
+   {
+    "label": "성인기초",
+    "price": 110000
+   },
+   {
+    "label": "성인심화",
+    "price": 120000
+   }
+  ],
+  "addrRoad": "대구광역시 달서구 장기로26길 51",
+  "addrDetail": "1층 일부 (성당동)",
+  "addrFull": "대구광역시 달서구 장기로26길 51, 1층 일부 (성당동)",
+  "zip": "42654",
+  "tel": null,
+  "estbl": "20220915",
+  "reg": "20220915",
+  "load": "20250504",
+  "lat": 35.845813,
+  "lng": 128.547145
+ },
+ {
+  "id": "3000020344",
+  "name": "링키영어교습소",
+  "zone": "달서구",
+  "dong": "이곡동",
+  "insti": "교습소",
+  "realm": "intl",
+  "realmLabel": "국제화",
+  "realmOfficial": "국제화",
+  "ord": "외국어",
+  "course": "실용외국어(유아/초·중·고)",
+  "courseList": "실용외국어(내국인 영어기초A)",
+  "status": "개원",
+  "capacity": 8,
+  "tuitionOpen": true,
+  "tuition": [
+   {
+    "label": "실용외국어(내국인 영어기초A)",
+    "price": 70000
+   },
+   {
+    "label": "실용외국어(내국인 영어기초B)",
+    "price": 130000
+   },
+   {
+    "label": "실용외국어(내국인 영어중급A)",
+    "price": 170000
+   },
+   {
+    "label": "실용외국어(내국인 영어중급B)",
+    "price": 210000
+   },
+   {
+    "label": "실용외국어(내국인 영어고급A)",
+    "price": 230000
+   },
+   {
+    "label": "실용외국어(내국인 영어고급B)",
+    "price": 250000
+   }
+  ],
+  "addrRoad": "대구광역시 달서구 이곡공원로 32",
+  "addrDetail": "519호 (이곡동)",
+  "addrFull": "대구광역시 달서구 이곡공원로 32, 519호 (이곡동)",
+  "zip": "42620",
+  "tel": null,
+  "estbl": "20220427",
+  "reg": "20220427",
+  "load": "20261108",
+  "lat": 35.854961,
+  "lng": 128.510995
+ },
+ {
+  "id": "7418",
+  "name": "SKY영재수학교습소",
+  "zone": "중구",
+  "dong": "남산동",
+  "insti": "교습소",
+  "realm": "exam",
+  "realmLabel": "입시·보습",
+  "realmOfficial": "입시.검정 및 보습",
+  "ord": "보통교과",
+  "course": "보습",
+  "courseList": "초등",
+  "status": "개원",
+  "capacity": 21,
+  "tuitionOpen": true,
+  "tuition": [
+   {
+    "label": "초등",
+    "price": 200000
+   },
+   {
+    "label": "중등",
+    "price": 250000
+   },
+   {
+    "label": "고등",
+    "price": 300000
+   }
+  ],
+  "addrRoad": "대구광역시 중구 남산로13길 17",
+  "addrDetail": "116동 303호(남산동 보성황실아파트)",
+  "addrFull": "대구광역시 중구 남산로13길 17, 116동 303호(남산동 보성황실아파트)",
+  "zip": "700837",
+  "tel": "053-255-8551",
+  "estbl": "20080403",
+  "reg": "20080403",
+  "load": "20260906",
+  "lat": 35.860923,
+  "lng": 128.580492
+ },
+ {
+  "id": "10977",
+  "name": "little피카소미술교습소",
+  "zone": "중구",
+  "dong": "대신동",
+  "insti": "교습소",
+  "realm": "art",
+  "realmLabel": "예능",
+  "realmOfficial": "예능(대)",
+  "ord": "예능(중)",
+  "course": "미술",
+  "courseList": "초등",
+  "status": "개원",
+  "capacity": 36,
+  "tuitionOpen": false,
+  "tuition": [
+   {
+    "label": "초등",
+    "price": 120000
+   },
+   {
+    "label": "중등",
+    "price": 150000
+   },
+   {
+    "label": "일반",
+    "price": 150000
+   },
+   {
+    "label": "고급",
+    "price": 108000
+   }
+  ],
+  "addrRoad": "대구광역시 중구 달구벌대로 1975",
+  "addrDetail": "태왕아너스스카이아파트 상가1동 110호 (대신동)",
+  "addrFull": "대구광역시 중구 달구벌대로 1975, 태왕아너스스카이아파트 상가1동 110호 (대신동)",
+  "zip": "700756",
+  "tel": "053-246-7434",
+  "estbl": "20100420",
+  "reg": "20100420",
+  "load": "20231018",
+  "lat": 35.865412,
+  "lng": 128.579238
+ },
+ {
+  "id": "3000020816",
+  "name": "그리다꿈미술교습소",
+  "zone": "중구",
+  "dong": "남산동",
+  "insti": "교습소",
+  "realm": "art",
+  "realmLabel": "예능",
+  "realmOfficial": "예능(대)",
+  "ord": "예능(중)",
+  "course": "미술",
+  "courseList": "초등고급(주5회)",
+  "status": "개원",
+  "capacity": 18,
+  "tuitionOpen": true,
+  "tuition": [
+   {
+    "label": "초등고급(주5회)",
+    "price": 160000
+   },
+   {
+    "label": "초등고급(주3회)",
+    "price": 150000
+   },
+   {
+    "label": "초등고급(주2회)",
+    "price": 140000
+   },
+   {
+    "label": "유치부고급(주3회)",
+    "price": 140000
+   },
+   {
+    "label": "유치부고급(주2회)",
+    "price": 130000
+   }
+  ],
+  "addrRoad": "대구광역시 중구 남산로17길 139",
+  "addrDetail": "2층 (남산동)",
+  "addrFull": "대구광역시 중구 남산로17길 139, 2층 (남산동)",
+  "zip": "41976",
+  "tel": null,
+  "estbl": "20221215",
+  "reg": "20221215",
+  "load": "20241215",
+  "lat": 35.859793,
+  "lng": 128.576859
+ },
+ {
+  "id": "3000016600",
+  "name": "손형정프랑스어교습소",
+  "zone": "중구",
+  "dong": "삼덕동2가",
+  "insti": "교습소",
+  "realm": "intl",
+  "realmLabel": "국제화",
+  "realmOfficial": "국제화",
+  "ord": "외국어",
+  "course": "실용외국어(유아/초·중·고)",
+  "courseList": "",
+  "status": "개원",
+  "capacity": 54,
+  "tuitionOpen": true,
+  "tuition": [
+   {
+    "label": "초급",
+    "price": 160000
+   },
+   {
+    "label": "중급",
+    "price": 160000
+   },
+   {
+    "label": "고급",
+    "price": 180000
+   },
+   {
+    "label": "초급",
+    "price": 180000
+   },
+   {
+    "label": "중급",
+    "price": 190000
+   },
+   {
+    "label": "고급",
+    "price": 200000
+   }
+  ],
+  "addrRoad": "대구광역시 중구 공평로8길 58",
+  "addrDetail": "2층 전체 (삼덕동2가)",
+  "addrFull": "대구광역시 중구 공평로8길 58, 2층 전체 (삼덕동2가)",
+  "zip": "41940",
+  "tel": null,
+  "estbl": "20171211",
+  "reg": "20171211",
+  "load": "20250706",
+  "lat": 35.866191,
+  "lng": 128.603078
+ },
+ {
+  "id": "3000011316",
+  "name": "에꼴프랑쎄프랑스어교습소",
+  "zone": "중구",
+  "dong": "동성로3가",
+  "insti": "교습소",
+  "realm": "intl",
+  "realmLabel": "국제화",
+  "realmOfficial": "국제화",
+  "ord": "보통교과",
+  "course": "보습",
+  "courseList": "",
+  "status": "개원",
+  "capacity": 63,
+  "tuitionOpen": true,
+  "tuition": [
+   {
+    "label": "입문(고등)",
+    "price": 190000
+   },
+   {
+    "label": "기초(고등)",
+    "price": 190000
+   },
+   {
+    "label": "초급(고등)",
+    "price": 190000
+   },
+   {
+    "label": "중급(고등)",
+    "price": 200000
+   },
+   {
+    "label": "고급(고등)",
+    "price": 210000
+   },
+   {
+    "label": "시험반A1(고등)",
+    "price": 200000
+   },
+   {
+    "label": "시험반A2(고등)",
+    "price": 200000
+   },
+   {
+    "label": "시험반B1(고등)",
+    "price": 210000
+   },
+   {
+    "label": "시험반B2(성인)",
+    "price": 220000
+   }
+  ],
+  "addrRoad": "대구광역시 중구 중앙대로 390",
+  "addrDetail": "8층 802호 (동성로3가)",
+  "addrFull": "대구광역시 중구 중앙대로 390, 8층 802호 (동성로3가)",
+  "zip": "41937",
+  "tel": "070-7634-2714",
+  "estbl": "20120504",
+  "reg": "20120504",
+  "load": "20250706",
+  "lat": 35.867766,
+  "lng": 128.5939
+ },
+ {
+  "id": "3000014548",
+  "name": "1등급수학교습소",
+  "zone": "북구",
+  "dong": "관음동",
+  "insti": "교습소",
+  "realm": "exam",
+  "realmLabel": "입시·보습",
+  "realmOfficial": "입시.검정 및 보습",
+  "ord": "보통교과",
+  "course": "보습",
+  "courseList": "초등수학",
+  "status": "개원",
+  "capacity": 27,
+  "tuitionOpen": true,
+  "tuition": [
+   {
+    "label": "초등수학",
+    "price": 150000
+   },
+   {
+    "label": "중등수학",
+    "price": 200000
+   },
+   {
+    "label": "고등수학1",
+    "price": 250000
+   },
+   {
+    "label": "고등수학2",
+    "price": 170000
+   }
+  ],
+  "addrRoad": "대구광역시 북구 칠곡중앙대로 455",
+  "addrDetail": "2층 일부 (관음동)",
+  "addrFull": "대구광역시 북구 칠곡중앙대로 455, 2층 일부 (관음동)",
+  "zip": "41443",
+  "tel": null,
+  "estbl": "20151214",
+  "reg": "20151214",
+  "load": "20240512",
+  "lat": 35.936374,
+  "lng": 128.548707
+ },
+ {
+  "id": "3000013390",
+  "name": "Zoo(주)미술교습소",
+  "zone": "북구",
+  "dong": "침산동",
+  "insti": "교습소",
+  "realm": "art",
+  "realmLabel": "예능",
+  "realmOfficial": "예능(대)",
+  "ord": "예능(중)",
+  "course": "미술",
+  "courseList": "중급1",
+  "status": "개원",
+  "capacity": 42,
+  "tuitionOpen": true,
+  "tuition": [
+   {
+    "label": "중급1",
+    "price": 160000
+   },
+   {
+    "label": "중급2",
+    "price": 150000
+   },
+   {
+    "label": "중급3",
+    "price": 140000
+   },
+   {
+    "label": "중급4",
+    "price": 130000
+   },
+   {
+    "label": "일반(고급)1",
+    "price": 170000
+   },
+   {
+    "label": "일반(고급)2",
+    "price": 160000
+   },
+   {
+    "label": "일반(고급)3",
+    "price": 150000
+   },
+   {
+    "label": "일반(고급)4",
+    "price": 140000
+   }
+  ],
+  "addrRoad": "대구광역시 북구 침산남로19길 6",
+  "addrDetail": "A동 203호 일부 (침산동)",
+  "addrFull": "대구광역시 북구 침산남로19길 6, A동 203호 일부 (침산동)",
+  "zip": "702870",
+  "tel": null,
+  "estbl": "20140923",
+  "reg": "20140923",
+  "load": "20260816",
+  "lat": 35.889613,
+  "lng": 128.586955
+ },
+ {
+  "id": "12060",
+  "name": "계대피아노교습소",
+  "zone": "북구",
+  "dong": "태전동",
+  "insti": "교습소",
+  "realm": "art",
+  "realmLabel": "예능",
+  "realmOfficial": "예능(대)",
+  "ord": "예능(중)",
+  "course": "음악",
+  "courseList": "피아노초급",
+  "status": "개원",
+  "capacity": 12,
+  "tuitionOpen": true,
+  "tuition": [
+   {
+    "label": "피아노초급",
+    "price": 120000
+   },
+   {
+    "label": "피아노중급",
+    "price": 130000
+   },
+   {
+    "label": "피아노심화",
+    "price": 150000
+   }
+  ],
+  "addrRoad": "대구광역시 북구 칠곡중앙대로46길 15",
+  "addrDetail": "외4필지 태전동남영아파트 상가 2/204호 (태전동)",
+  "addrFull": "대구광역시 북구 칠곡중앙대로46길 15, 외4필지 태전동남영아파트 상가 2/204호 (태전동)",
+  "zip": "702865",
+  "tel": "053-322-2061",
+  "estbl": "20110209",
+  "reg": "20110209",
+  "load": "20240428",
+  "lat": 35.917701,
+  "lng": 128.548951
+ },
+ {
+  "id": "3000011686",
+  "name": "SPWriting 어학원",
+  "zone": "북구",
+  "dong": "복현동",
+  "insti": "학원",
+  "realm": "intl",
+  "realmLabel": "국제화",
+  "realmOfficial": "국제화",
+  "ord": "외국어",
+  "course": "실용외국어(유아/초·중·고)",
+  "courseList": "실용외국어(유아/초·중·고)",
+  "status": "개원",
+  "capacity": 260,
+  "tuitionOpen": true,
+  "tuition": [],
+  "addrRoad": "대구광역시 북구 복현로 105",
+  "addrDetail": "상가동 305호 (복현동,태왕아너스복현)",
+  "addrFull": "대구광역시 북구 복현로 105, 상가동 305호 (복현동,태왕아너스복현)",
+  "zip": "702917",
+  "tel": "053-719-4500",
+  "estbl": "20121030",
+  "reg": "20121030",
+  "load": "20251221",
+  "lat": 35.899401,
+  "lng": 128.619623
+ },
+ {
+  "id": "3000017146",
+  "name": "겟츠(GETS)어학원",
+  "zone": "북구",
+  "dong": "침산동",
+  "insti": "학원",
+  "realm": "intl",
+  "realmLabel": "국제화",
+  "realmOfficial": "국제화",
+  "ord": "외국어",
+  "course": "실용외국어(유아/초·중·고)",
+  "courseList": "실용외국어(유아/초·중·고)",
+  "status": "개원",
+  "capacity": 60,
+  "tuitionOpen": true,
+  "tuition": [],
+  "addrRoad": "대구광역시 북구 침산남로19길 6",
+  "addrDetail": "A동 301호 (침산동)",
+  "addrFull": "대구광역시 북구 침산남로19길 6, A동 301호 (침산동)",
+  "zip": "41559",
+  "tel": "053-358-8205",
+  "estbl": "20180713",
+  "reg": "20180713",
+  "load": "20231018",
+  "lat": 35.889613,
+  "lng": 128.586955
+ },
+ {
+  "id": "3000014864",
+  "name": "3030리즈영어교습소",
+  "zone": "동구",
+  "dong": "신암동",
+  "insti": "교습소",
+  "realm": "exam",
+  "realmLabel": "입시·보습",
+  "realmOfficial": "입시.검정 및 보습",
+  "ord": "보통교과",
+  "course": "보습",
+  "courseList": "초등1",
+  "status": "개원",
+  "capacity": 99,
+  "tuitionOpen": true,
+  "tuition": [
+   {
+    "label": "초등1",
+    "price": 265000
+   },
+   {
+    "label": "초등2",
+    "price": 275000
+   },
+   {
+    "label": "초등3",
+    "price": 285000
+   },
+   {
+    "label": "초등4",
+    "price": 295000
+   },
+   {
+    "label": "초등5",
+    "price": 305000
+   },
+   {
+    "label": "초등6",
+    "price": 310000
+   },
+   {
+    "label": "초등7",
+    "price": 320000
+   },
+   {
+    "label": "초등8",
+    "price": 590000
+   },
+   {
+    "label": "중등6",
+    "price": 620000
+   },
+   {
+    "label": "고등6",
+    "price": 770000
+   },
+   {
+    "label": "중등1",
+    "price": 295000
+   },
+   {
+    "label": "중등2",
+    "price": 300000
+   },
+   {
+    "label": "중등3",
+    "price": 310000
+   },
+   {
+    "label": "고등3",
+    "price": 380000
+   },
+   {
+    "label": "중등4",
+    "price": 320000
+   },
+   {
+    "label": "중등5",
+    "price": 330000
+   },
+   {
+    "label": "고등1",
+    "price": 360000
+   },
+   {
+    "label": "고등2",
+    "price": 370000
+   },
+   {
+    "label": "고등4",
+    "price": 390000
+   },
+   {
+    "label": "고등5",
+    "price": 400000
+   }
+  ],
+  "addrRoad": "대구광역시 동구 신암로18길 12",
+  "addrDetail": "2층 일부 (신암동)",
+  "addrFull": "대구광역시 동구 신암로18길 12, 2층 일부 (신암동)",
+  "zip": "41203",
+  "tel": null,
+  "estbl": "20160316",
+  "reg": "20160316",
+  "load": "20260201",
+  "lat": 35.877702,
+  "lng": 128.612112
+ },
+ {
+  "id": "3000011949",
+  "name": "E-Castle영어교습소",
+  "zone": "동구",
+  "dong": "서호동",
+  "insti": "교습소",
+  "realm": "exam",
+  "realmLabel": "입시·보습",
+  "realmOfficial": "입시.검정 및 보습",
+  "ord": "보통교과",
+  "course": "보습",
+  "courseList": "고등영어",
+  "status": "개원",
+  "capacity": 27,
+  "tuitionOpen": false,
+  "tuition": [
+   {
+    "label": "고등영어",
+    "price": 250000
+   },
+   {
+    "label": "중학영어",
+    "price": 200000
+   },
+   {
+    "label": "초등영어",
+    "price": 160000
+   }
+  ],
+  "addrRoad": "대구광역시 동구 율하동로24길 66-1",
+  "addrDetail": "(서호동)",
+  "addrFull": "대구광역시 동구 율하동로24길 66-1 (서호동)",
+  "zip": "41113",
+  "tel": null,
+  "estbl": "20130215",
+  "reg": "20130220",
+  "load": "20240218",
+  "lat": 35.868937,
+  "lng": 128.709506
+ },
+ {
+  "id": "10041",
+  "name": "STORYART미술교습소",
+  "zone": "동구",
+  "dong": "신서동",
+  "insti": "교습소",
+  "realm": "art",
+  "realmLabel": "예능",
+  "realmOfficial": "예능(대)",
+  "ord": "예능(중)",
+  "course": "미술",
+  "courseList": "미술(초등)",
+  "status": "개원",
+  "capacity": 9,
+  "tuitionOpen": true,
+  "tuition": [
+   {
+    "label": "미술(초등)",
+    "price": 125000
+   }
+  ],
+  "addrRoad": "대구광역시 동구 동호로9길 30",
+  "addrDetail": "1층 (신서동)",
+  "addrFull": "대구광역시 동구 동호로9길 30, 1층 (신서동)",
+  "zip": "701869",
+  "tel": "053-961-6199",
+  "estbl": "20091022",
+  "reg": "20091022",
+  "load": "20250907",
+  "lat": 35.868684,
+  "lng": 128.731451
+ },
+ {
+  "id": "3000010121",
+  "name": "구영주계명피아노교습소",
+  "zone": "동구",
+  "dong": "신천동",
+  "insti": "교습소",
+  "realm": "art",
+  "realmLabel": "예능",
+  "realmOfficial": "예능(대)",
+  "ord": "예능(중)",
+  "course": "음악",
+  "courseList": "",
+  "status": "개원",
+  "capacity": 25,
+  "tuitionOpen": true,
+  "tuition": [
+   {
+    "label": "초급",
+    "price": 100000
+   },
+   {
+    "label": "초급",
+    "price": 110000
+   },
+   {
+    "label": "중급",
+    "price": 110000
+   },
+   {
+    "label": "중급",
+    "price": 120000
+   },
+   {
+    "label": "고급ㅎ",
+    "price": 130000
+   },
+   {
+    "label": "초급1",
+    "price": 110000
+   },
+   {
+    "label": "초급2",
+    "price": 120000
+   },
+   {
+    "label": "중급1",
+    "price": 120000
+   },
+   {
+    "label": "중급2",
+    "price": 130000
+   },
+   {
+    "label": "고급",
+    "price": 140000
+   }
+  ],
+  "addrRoad": "대구광역시 동구 송라로11길 39",
+  "addrDetail": "신천휴먼시아 상가6단지 203 (신천동)",
+  "addrFull": "대구광역시 동구 송라로11길 39, 신천휴먼시아 상가6단지 203 (신천동)",
+  "zip": "701833",
+  "tel": null,
+  "estbl": "20110315",
+  "reg": "20110315",
+  "load": "20231231",
+  "lat": 35.87149,
+  "lng": 128.616643
+ },
+ {
+  "id": "3000020618",
+  "name": "그루비잉글리쉬영어교습소",
+  "zone": "동구",
+  "dong": "신암동",
+  "insti": "교습소",
+  "realm": "intl",
+  "realmLabel": "국제화",
+  "realmOfficial": "국제화",
+  "ord": "외국어",
+  "course": "실용외국어(유아/초·중·고)",
+  "courseList": "파닉스",
+  "status": "개원",
+  "capacity": 27,
+  "tuitionOpen": true,
+  "tuition": [
+   {
+    "label": "파닉스",
+    "price": 180000
+   },
+   {
+    "label": "초등",
+    "price": 180000
+   },
+   {
+    "label": "초등심화",
+    "price": 200000
+   },
+   {
+    "label": "중등",
+    "price": 230000
+   }
+  ],
+  "addrRoad": "대구광역시 동구 신성로 47",
+  "addrDetail": "2층 (신암동)",
+  "addrFull": "대구광역시 동구 신성로 47, 2층 (신암동)",
+  "zip": "41200",
+  "tel": null,
+  "estbl": "20220923",
+  "reg": "20220923",
+  "load": "20241215",
+  "lat": 35.879675,
+  "lng": 128.611601
+ },
+ {
+  "id": "3350",
+  "name": "ABC영어교습소",
+  "zone": "서구",
+  "dong": "비산동",
+  "insti": "교습소",
+  "realm": "exam",
+  "realmLabel": "입시·보습",
+  "realmOfficial": "입시.검정 및 보습",
+  "ord": "보통교과",
+  "course": "보습",
+  "courseList": "영어(초등)",
+  "status": "개원",
+  "capacity": 28,
+  "tuitionOpen": true,
+  "tuition": [
+   {
+    "label": "영어(초등)",
+    "price": 70000
+   },
+   {
+    "label": "영어(중등)",
+    "price": 100000
+   },
+   {
+    "label": "영어(고등)",
+    "price": 150000
+   },
+   {
+    "label": "영어(초등)",
+    "price": 60000
+   },
+   {
+    "label": "영어(초등)",
+    "price": 50000
+   },
+   {
+    "label": "영어(중등)",
+    "price": 70000
+   },
+   {
+    "label": "영어(중등)",
+    "price": 95000
+   }
+  ],
+  "addrRoad": "대구광역시 서구 서대구로62길 56-2",
+  "addrDetail": "1층 (비산동, ABC영어교습소)",
+  "addrFull": "대구광역시 서구 서대구로62길 56-2, 1층 (비산동, ABC영어교습소)",
+  "zip": "703820",
+  "tel": null,
+  "estbl": "20050427",
+  "reg": "20050427",
+  "load": "20231018",
+  "lat": 35.886158,
+  "lng": 128.562768
+ },
+ {
+  "id": "6423",
+  "name": "R세븐수학교습소",
+  "zone": "서구",
+  "dong": "원대동2가",
+  "insti": "교습소",
+  "realm": "exam",
+  "realmLabel": "입시·보습",
+  "realmOfficial": "입시.검정 및 보습",
+  "ord": "보통교과",
+  "course": "보습",
+  "courseList": "수학(초)1",
+  "status": "개원",
+  "capacity": 18,
+  "tuitionOpen": true,
+  "tuition": [
+   {
+    "label": "수학(초)1",
+    "price": 150000
+   },
+   {
+    "label": "수학(초)2",
+    "price": 110000
+   },
+   {
+    "label": "수학(중)1",
+    "price": 200000
+   },
+   {
+    "label": "수학(중)2",
+    "price": 200000
+   },
+   {
+    "label": "수학(고등)1",
+    "price": 280000
+   },
+   {
+    "label": "수학(고등)2",
+    "price": 150000
+   }
+  ],
+  "addrRoad": "대구광역시 서구 원대로13길 14",
+  "addrDetail": "1층 (원대동2가)",
+  "addrFull": "대구광역시 서구 원대로13길 14, 1층 (원대동2가)",
+  "zip": "703827",
+  "tel": "053-356-4608",
+  "estbl": "20070720",
+  "reg": "20070720",
+  "load": "20260329",
+  "lat": 35.883031,
+  "lng": 128.579694
+ },
+ {
+  "id": "6791",
+  "name": "고흐아뜨리에미술교습소",
+  "zone": "서구",
+  "dong": "내당동",
+  "insti": "교습소",
+  "realm": "art",
+  "realmLabel": "예능",
+  "realmOfficial": "예능(대)",
+  "ord": "예능(중)",
+  "course": "미술",
+  "courseList": "미술 고급 주5회",
+  "status": "개원",
+  "capacity": 27,
+  "tuitionOpen": true,
+  "tuition": [
+   {
+    "label": "미술 고급 주5회",
+    "price": 120000
+   },
+   {
+    "label": "미술 고급 주4회",
+    "price": 110000
+   },
+   {
+    "label": "미술 고급 주3회",
+    "price": 100000
+   },
+   {
+    "label": "미술 고급 주2회",
+    "price": 90000
+   }
+  ],
+  "addrRoad": "대구광역시 서구 평리로54길 19",
+  "addrDetail": "1층 (내당동)",
+  "addrFull": "대구광역시 서구 평리로54길 19, 1층 (내당동)",
+  "zip": "703804",
+  "tel": "053-566-4552",
+  "estbl": "20071031",
+  "reg": "20071031",
+  "load": "20250706",
+  "lat": 35.86138,
+  "lng": 128.553865
+ },
+ {
+  "id": "1296",
+  "name": "그루터기피아노교습소",
+  "zone": "서구",
+  "dong": "내당동",
+  "insti": "교습소",
+  "realm": "art",
+  "realmLabel": "예능",
+  "realmOfficial": "예능(대)",
+  "ord": "예능(중)",
+  "course": "음악",
+  "courseList": "바이엘",
+  "status": "개원",
+  "capacity": 16,
+  "tuitionOpen": true,
+  "tuition": [
+   {
+    "label": "바이엘",
+    "price": 120000
+   },
+   {
+    "label": "체르니30",
+    "price": 130000
+   },
+   {
+    "label": "체르니40",
+    "price": 140000
+   },
+   {
+    "label": "체르니50",
+    "price": 150000
+   }
+  ],
+  "addrRoad": "대구광역시 서구 국채보상로88길 35-3",
+  "addrDetail": "1층 (내당동, 구루터기피아노교습소)",
+  "addrFull": "대구광역시 서구 국채보상로88길 35-3, 1층 (내당동, 구루터기피아노교습소)",
+  "zip": "703808",
+  "tel": "053-567-7714",
+  "estbl": "20040707",
+  "reg": "20040707",
+  "load": "20251109",
+  "lat": 35.86892,
+  "lng": 128.57576
+ },
+ {
+  "id": "3000021184",
+  "name": "엘리프어학원",
+  "zone": "서구",
+  "dong": "평리동",
+  "insti": "학원",
+  "realm": "intl",
+  "realmLabel": "국제화",
+  "realmOfficial": "국제화",
+  "ord": "외국어",
+  "course": "실용외국어(유아/초·중·고)",
+  "courseList": "실용외국어(유아/초·중·고)",
+  "status": "개원",
+  "capacity": 132,
+  "tuitionOpen": true,
+  "tuition": [],
+  "addrRoad": "대구광역시 서구 당산로 446",
+  "addrDetail": "363동201호 (평리동, 서대구KTX영무예다음)",
+  "addrFull": "대구광역시 서구 당산로 446, 363동201호 (평리동, 서대구KTX영무예다음)",
+  "zip": "41760",
+  "tel": null,
+  "estbl": "20230512",
+  "reg": "20230512",
+  "load": "20260301",
+  "lat": 35.876226,
+  "lng": 128.547272
+ },
+ {
+  "id": "3000020764",
+  "name": "강원교국어교습소",
+  "zone": "남구",
+  "dong": "대명동",
+  "insti": "교습소",
+  "realm": "exam",
+  "realmLabel": "입시·보습",
+  "realmOfficial": "입시.검정 및 보습",
+  "ord": "보통교과",
+  "course": "보습",
+  "courseList": "국어(고등)1",
+  "status": "개원",
+  "capacity": 42,
+  "tuitionOpen": true,
+  "tuition": [
+   {
+    "label": "국어(고등)1",
+    "price": 200000
+   },
+   {
+    "label": "국어(고등)2",
+    "price": 125000
+   },
+   {
+    "label": "국어(초등)1",
+    "price": 90000
+   },
+   {
+    "label": "국어(초등)2",
+    "price": 135000
+   },
+   {
+    "label": "국어(초등)3",
+    "price": 180000
+   },
+   {
+    "label": "국어(중등)1",
+    "price": 150000
+   },
+   {
+    "label": "국어(중등)2",
+    "price": 100000
+   },
+   {
+    "label": "국어(중등)3",
+    "price": 200000
+   },
+   {
+    "label": "국어(중등)4",
+    "price": 300000
+   },
+   {
+    "label": "국어(고등)3",
+    "price": 250000
+   },
+   {
+    "label": "국어(고등)4",
+    "price": 300000
+   },
+   {
+    "label": "국어(고등)5",
+    "price": 190000
+   },
+   {
+    "label": "국어(고등)6",
+    "price": 380000
+   }
+  ],
+  "addrRoad": "대구광역시 남구 대명로 69",
+  "addrDetail": "102동 202호 (대명동, 나나바루아 아파트)",
+  "addrFull": "대구광역시 남구 대명로 69, 102동 202호 (대명동, 나나바루아 아파트)",
+  "zip": "42480",
+  "tel": null,
+  "estbl": "20221115",
+  "reg": "20221115",
+  "load": "20260208",
+  "lat": 35.839589,
+  "lng": 128.565476
+ },
+ {
+  "id": "2000008149",
+  "name": "고흐미술교습소",
+  "zone": "남구",
+  "dong": "이천동",
+  "insti": "교습소",
+  "realm": "art",
+  "realmLabel": "예능",
+  "realmOfficial": "예능(대)",
+  "ord": "예능(중)",
+  "course": "미술",
+  "courseList": "초등미술고급(주5회)",
+  "status": "개원",
+  "capacity": 48,
+  "tuitionOpen": true,
+  "tuition": [
+   {
+    "label": "초등미술고급(주5회)",
+    "price": 150000
+   },
+   {
+    "label": "초등미술고급(주4회)",
+    "price": 140000
+   },
+   {
+    "label": "초등미술고급(주3회)",
+    "price": 120000
+   },
+   {
+    "label": "초등미술고급(주2회)",
+    "price": 100000
+   },
+   {
+    "label": "초등미술고급(주1회)",
+    "price": 70000
+   },
+   {
+    "label": "중등미술고급(주5회)",
+    "price": 220000
+   },
+   {
+    "label": "중등미술고급(주4회)",
+    "price": 180000
+   },
+   {
+    "label": "중등미술고급(주3회)",
+    "price": 140000
+   },
+   {
+    "label": "중등미술고급(주2회)",
+    "price": 100000
+   }
+  ],
+  "addrRoad": "대구광역시 남구 명덕로 68길 77",
+  "addrDetail": "201호 (이천동)",
+  "addrFull": "대구광역시 남구 명덕로 68길 77, 201호 (이천동)",
+  "zip": "705772",
+  "tel": "053-473-0706",
+  "estbl": "20010216",
+  "reg": "20010216",
+  "load": "20260802",
+  "lat": 35.852129,
+  "lng": 128.605877
+ },
+ {
+  "id": "3000020893",
+  "name": "그리니숲미술교습소",
+  "zone": "남구",
+  "dong": "대명동",
+  "insti": "교습소",
+  "realm": "art",
+  "realmLabel": "예능",
+  "realmOfficial": "예능(대)",
+  "ord": "예능(중)",
+  "course": "미술",
+  "courseList": "미술(중급)",
+  "status": "개원",
+  "capacity": 5,
+  "tuitionOpen": true,
+  "tuition": [
+   {
+    "label": "미술(중급)",
+    "price": 130000
+   }
+  ],
+  "addrRoad": "대구광역시 남구 안지시장1길 25",
+  "addrDetail": "(대명동)",
+  "addrFull": "대구광역시 남구 안지시장1길 25 (대명동)",
+  "zip": "42487",
+  "tel": null,
+  "estbl": "20230111",
+  "reg": "20230111",
+  "load": "20261108",
+  "lat": 35.837545,
+  "lng": 128.576484
+ },
+ {
+  "id": "3000020688",
+  "name": "에이제이잉글리쉬학원(원격)",
+  "zone": "남구",
+  "dong": "대명동",
+  "insti": "학원",
+  "realm": "intl",
+  "realmLabel": "국제화",
+  "realmOfficial": "국제화",
+  "ord": "국제",
+  "course": "어학(성인)",
+  "courseList": "어학(성인)",
+  "status": "개원",
+  "capacity": 20,
+  "tuitionOpen": true,
+  "tuition": [],
+  "addrRoad": "대구광역시 남구 성당로30길 11-54",
+  "addrDetail": "1층 (대명동)",
+  "addrFull": "대구광역시 남구 성당로30길 11-54, 1층 (대명동)",
+  "zip": "42460",
+  "tel": null,
+  "estbl": "20221027",
+  "reg": "20221027",
+  "load": "20251207",
+  "lat": 35.84736,
+  "lng": 128.570382
+ },
+ {
+  "id": "7056",
+  "name": "원(ONE)영어교습소",
+  "zone": "남구",
+  "dong": "이천동",
+  "insti": "교습소",
+  "realm": "intl",
+  "realmLabel": "국제화",
+  "realmOfficial": "국제화",
+  "ord": "외국어",
+  "course": "실용외국어(유아/초·중·고)",
+  "courseList": "실용외국어(고등)",
+  "status": "개원",
+  "capacity": 24,
+  "tuitionOpen": true,
+  "tuition": [
+   {
+    "label": "실용외국어(고등)",
+    "price": 300000
+   },
+   {
+    "label": "실용외국어(중등A)",
+    "price": 250000
+   },
+   {
+    "label": "실용외국어(중등B)",
+    "price": 230000
+   },
+   {
+    "label": "실용외국어(초등)",
+    "price": 200000
+   }
+  ],
+  "addrRoad": "대구광역시 남구 희망로 19",
+  "addrDetail": "5층일부 (이천동)",
+  "addrFull": "대구광역시 남구 희망로 19, 5층일부 (이천동)",
+  "zip": "705838",
+  "tel": "053-476-2000",
+  "estbl": "20080111",
+  "reg": "20080111",
+  "load": "20260208",
+  "lat": 35.847947,
+  "lng": 128.600748
+ },
+ {
+  "id": "3000018526",
+  "name": "APL매곡수학교습소",
+  "zone": "달성군",
+  "dong": "다사읍",
+  "insti": "교습소",
+  "realm": "exam",
+  "realmLabel": "입시·보습",
+  "realmOfficial": "입시.검정 및 보습",
+  "ord": "보통교과",
+  "course": "보습",
+  "courseList": "초등수학(주3회)",
+  "status": "개원",
+  "capacity": 45,
+  "tuitionOpen": true,
+  "tuition": [
+   {
+    "label": "초등수학(주3회)",
+    "price": 130000
+   },
+   {
+    "label": "초등수학(주5회)",
+    "price": 190000
+   },
+   {
+    "label": "초등수학(주4회)",
+    "price": 160000
+   },
+   {
+    "label": "중등수학1",
+    "price": 140000
+   },
+   {
+    "label": "중등수학2",
+    "price": 220000
+   }
+  ],
+  "addrRoad": "대구광역시 달성군 다사읍 대실역북로 66",
+  "addrDetail": "1층 일부 (다사읍)",
+  "addrFull": "대구광역시 달성군 다사읍 대실역북로 66, 1층 일부 (다사읍)",
+  "zip": "42911",
+  "tel": null,
+  "estbl": "20191230",
+  "reg": "20191230",
+  "load": "20250323",
+  "lat": 35.862548,
+  "lng": 128.467718
+ },
+ {
+  "id": "3000018826",
+  "name": "APL서재수학교습소",
+  "zone": "달성군",
+  "dong": "다사읍",
+  "insti": "교습소",
+  "realm": "exam",
+  "realmLabel": "입시·보습",
+  "realmOfficial": "입시.검정 및 보습",
+  "ord": "보통교과",
+  "course": "보습",
+  "courseList": "수학초등A",
+  "status": "개원",
+  "capacity": 45,
+  "tuitionOpen": true,
+  "tuition": [
+   {
+    "label": "수학초등A",
+    "price": 130000
+   },
+   {
+    "label": "수학초등B",
+    "price": 160000
+   },
+   {
+    "label": "수학초등C",
+    "price": 190000
+   },
+   {
+    "label": "수학중등A",
+    "price": 150000
+   },
+   {
+    "label": "수학중등B",
+    "price": 200000
+   },
+   {
+    "label": "수학중등C",
+    "price": 250000
+   }
+  ],
+  "addrRoad": "대구광역시 달성군 다사읍 서재로24길 29",
+  "addrDetail": "302동 101호 (다사읍, 신성서 진흥더블파크)",
+  "addrFull": "대구광역시 달성군 다사읍 서재로24길 29, 302동 101호 (다사읍, 신성서 진흥더블파크)",
+  "zip": "42927",
+  "tel": null,
+  "estbl": "20200422",
+  "reg": "20200422",
+  "load": "20250323",
+  "lat": 35.873122,
+  "lng": 128.500864
+ },
+ {
+  "id": "3000017816",
+  "name": "그리고미술교습소",
+  "zone": "달성군",
+  "dong": "화원읍",
+  "insti": "교습소",
+  "realm": "art",
+  "realmLabel": "예능",
+  "realmOfficial": "예능(대)",
+  "ord": "",
+  "course": "",
+  "courseList": "미술고급A",
+  "status": "개원",
+  "capacity": 81,
+  "tuitionOpen": true,
+  "tuition": [
+   {
+    "label": "미술고급A",
+    "price": 70000
+   },
+   {
+    "label": "미술고급B",
+    "price": 100000
+   },
+   {
+    "label": "미술고급C",
+    "price": 120000
+   },
+   {
+    "label": "미술고급D",
+    "price": 140000
+   }
+  ],
+  "addrRoad": "대구광역시 달성군 화원읍 성암로2길 64",
+  "addrDetail": "1층 일부 (화원읍)",
+  "addrFull": "대구광역시 달성군 화원읍 성암로2길 64, 1층 일부 (화원읍)",
+  "zip": "42966",
+  "tel": null,
+  "estbl": "20190314",
+  "reg": "20190314",
+  "load": "20231018",
+  "lat": 35.800094,
+  "lng": 128.510367
+ },
+ {
+  "id": "3000018357",
+  "name": "그리다,미술미술교습소",
+  "zone": "달성군",
+  "dong": "현풍읍",
+  "insti": "교습소",
+  "realm": "art",
+  "realmLabel": "예능",
+  "realmOfficial": "예능(대)",
+  "ord": "예능(중)",
+  "course": "미술",
+  "courseList": "고급미술①",
+  "status": "개원",
+  "capacity": 88,
+  "tuitionOpen": true,
+  "tuition": [
+   {
+    "label": "고급미술①",
+    "price": 110000
+   },
+   {
+    "label": "고급미술②",
+    "price": 130000
+   },
+   {
+    "label": "고급미술③",
+    "price": 150000
+   },
+   {
+    "label": "고급미술④",
+    "price": 180000
+   },
+   {
+    "label": "고급미술⑤",
+    "price": 200000
+   },
+   {
+    "label": "고급미술⑥",
+    "price": 250000
+   },
+   {
+    "label": "고급미술⑦",
+    "price": 300000
+   },
+   {
+    "label": "고급미술⑧",
+    "price": 350000
+   },
+   {
+    "label": "고급미술⑨",
+    "price": 400000
+   },
+   {
+    "label": "고급미술⑩",
+    "price": 450000
+   },
+   {
+    "label": "고급미술⑪",
+    "price": 500000
+   }
+  ],
+  "addrRoad": "대구광역시 달성군 현풍읍 테크노상업로 34",
+  "addrDetail": "108호",
+  "addrFull": "대구광역시 달성군 현풍읍 테크노상업로 34, 108호",
+  "zip": "43017",
+  "tel": "053-617-8988",
+  "estbl": "20191028",
+  "reg": "20191028",
+  "load": "20250518",
+  "lat": 35.691991,
+  "lng": 128.454088
+ },
+ {
+  "id": "3000018761",
+  "name": "그리미미술교습소",
+  "zone": "달성군",
+  "dong": "옥포읍",
+  "insti": "교습소",
+  "realm": "art",
+  "realmLabel": "예능",
+  "realmOfficial": "예능(대)",
+  "ord": "예능(중)",
+  "course": "미술",
+  "courseList": "중급미술A",
+  "status": "개원",
+  "capacity": 24,
+  "tuitionOpen": true,
+  "tuition": [
+   {
+    "label": "중급미술A",
+    "price": 140000
+   },
+   {
+    "label": "중급미술B",
+    "price": 160000
+   },
+   {
+    "label": "중급미술C",
+    "price": 190000
+   },
+   {
+    "label": "고급미술",
+    "price": 120000
+   }
+  ],
+  "addrRoad": "대구광역시 달성군 옥포읍 돌미로 70",
+  "addrDetail": "426동 202호 (옥포읍, 옥포 대성베르힐4단지)",
+  "addrFull": "대구광역시 달성군 옥포읍 돌미로 70, 426동 202호 (옥포읍, 옥포 대성베르힐4단지)",
+  "zip": "42974",
+  "tel": null,
+  "estbl": "20200320",
+  "reg": "20200319",
+  "load": "20260412",
+  "lat": 35.779443,
+  "lng": 128.441485
+ },
+ {
+  "id": "3000016848",
+  "name": "고래영어다사대실학원",
+  "zone": "달성군",
+  "dong": "다사읍",
+  "insti": "학원",
+  "realm": "intl",
+  "realmLabel": "국제화",
+  "realmOfficial": "국제화",
+  "ord": "외국어",
+  "course": "실용외국어(유아/초·중·고)",
+  "courseList": "실용외국어(유아/초·중·고)",
+  "status": "개원",
+  "capacity": 50,
+  "tuitionOpen": true,
+  "tuition": [],
+  "addrRoad": "대구광역시 달성군 다사읍 대실역남로2길 20-8",
+  "addrDetail": "3층 (다사읍)",
+  "addrFull": "대구광역시 달성군 다사읍 대실역남로2길 20-8, 3층 (다사읍)",
+  "zip": "42920",
+  "tel": "053-585-0533",
+  "estbl": "20180302",
+  "reg": "20180302",
+  "load": "20251130",
+  "lat": 35.851829,
+  "lng": 128.467667
+ },
+ {
+  "id": "3500016815",
+  "name": "나를빛나게하는송쌤English영어교습소",
+  "zone": "군위군",
+  "dong": "군위읍",
+  "insti": "교습소",
+  "realm": "exam",
+  "realmLabel": "입시·보습",
+  "realmOfficial": "입시.검정 및 보습",
+  "ord": "보통교과",
+  "course": "보습",
+  "courseList": "초등영어",
+  "status": "개원",
+  "capacity": 27,
+  "tuitionOpen": true,
+  "tuition": [
+   {
+    "label": "초등영어",
+    "price": 150000
+   },
+   {
+    "label": "중등영어",
+    "price": 180000
+   },
+   {
+    "label": "고등영어",
+    "price": 210000
+   }
+  ],
+  "addrRoad": "대구광역시 군위군 군위읍 도군로 2727",
+  "addrDetail": "2층",
+  "addrFull": "대구광역시 군위군 군위읍 도군로 2727, 2층",
+  "zip": "43114",
+  "tel": null,
+  "estbl": "20210715",
+  "reg": "20210715",
+  "load": "20251019",
+  "lat": 36.241183,
+  "lng": 128.569123
+ },
+ {
+  "id": "500000386",
+  "name": "다빈치미술학원",
+  "zone": "군위군",
+  "dong": "군위읍",
+  "insti": "학원",
+  "realm": "art",
+  "realmLabel": "예능",
+  "realmOfficial": "예능(대)",
+  "ord": "예능(중)",
+  "course": "미술",
+  "courseList": "미술",
+  "status": "개원",
+  "capacity": 30,
+  "tuitionOpen": true,
+  "tuition": [],
+  "addrRoad": "대구광역시 군위군 군위읍 동서1길 13-7",
+  "addrDetail": "(군위읍)",
+  "addrFull": "대구광역시 군위군 군위읍 동서1길 13-7 (군위읍)",
+  "zip": "43114",
+  "tel": "054-382-1420",
+  "estbl": "20030530",
+  "reg": "20030530",
+  "load": "20250601",
+  "lat": 36.236903,
+  "lng": 128.567671
+ },
+ {
+  "id": "3500016275",
+  "name": "미술세계미술교습소",
+  "zone": "군위군",
+  "dong": "군위읍",
+  "insti": "교습소",
+  "realm": "art",
+  "realmLabel": "예능",
+  "realmOfficial": "예능(대)",
+  "ord": "예능(중)",
+  "course": "미술",
+  "courseList": "미술(초등)",
+  "status": "개원",
+  "capacity": 27,
+  "tuitionOpen": true,
+  "tuition": [
+   {
+    "label": "미술(초등)",
+    "price": 96000
+   },
+   {
+    "label": "미술(중등)",
+    "price": 150000
+   },
+   {
+    "label": "미술(고등)",
+    "price": 170000
+   }
+  ],
+  "addrRoad": "대구광역시 군위군 군위읍 중앙길 95-1",
+  "addrDetail": "(군위읍)",
+  "addrFull": "대구광역시 군위군 군위읍 중앙길 95-1 (군위읍)",
+  "zip": "43115",
+  "tel": "010-4452-1117",
+  "estbl": "20240313",
+  "reg": "20230407",
+  "load": "20250810",
+  "lat": 36.237039,
+  "lng": 128.566504
+ },
+ {
+  "id": "500011811",
+  "name": "벧엘음악학원",
+  "zone": "군위군",
+  "dong": "군위읍",
+  "insti": "학원",
+  "realm": "art",
+  "realmLabel": "예능",
+  "realmOfficial": "예능(대)",
+  "ord": "예능(중)",
+  "course": "음악",
+  "courseList": "음악",
+  "status": "개원",
+  "capacity": 60,
+  "tuitionOpen": true,
+  "tuition": [],
+  "addrRoad": "대구광역시 군위군 군위읍 중앙길 115",
+  "addrDetail": "(2층) (군위읍)",
+  "addrFull": "대구광역시 군위군 군위읍 중앙길 115 (2층) (군위읍)",
+  "zip": "43115",
+  "tel": "054-382-0594",
+  "estbl": "20090216",
+  "reg": "20090210",
+  "load": "20260405",
+  "lat": 36.238567,
+  "lng": 128.567508
+ },
+ {
+  "id": "500010600",
+  "name": "이레피아노교습소",
+  "zone": "군위군",
+  "dong": "군위읍",
+  "insti": "교습소",
+  "realm": "art",
+  "realmLabel": "예능",
+  "realmOfficial": "예능(대)",
+  "ord": "예능(중)",
+  "course": "음악",
+  "courseList": "피아노(초급)(주5회)",
+  "status": "개원",
+  "capacity": 15,
+  "tuitionOpen": true,
+  "tuition": [
+   {
+    "label": "피아노(초급)(주5회)",
+    "price": 110000
+   },
+   {
+    "label": "피아노(초급)(주4회)",
+    "price": 110000
+   },
+   {
+    "label": "피아노(초급)(주3회)",
+    "price": 100000
+   },
+   {
+    "label": "피아노(초급)(주2회)",
+    "price": 100000
+   },
+   {
+    "label": "피아노(초급)(주1회)",
+    "price": 90000
+   },
+   {
+    "label": "피아노(중급)(주5회)",
+    "price": 120000
+   },
+   {
+    "label": "피아노(중급)(주4회)",
+    "price": 120000
+   },
+   {
+    "label": "피아노(중급)(주3회)",
+    "price": 110000
+   },
+   {
+    "label": "피아노(중급)(주2회)",
+    "price": 110000
+   },
+   {
+    "label": "피아노(중급)(주1회)",
+    "price": 100000
+   },
+   {
+    "label": "피아노(고급)(주5회)",
+    "price": 130000
+   },
+   {
+    "label": "피아노(고급)(주4회)",
+    "price": 130000
+   },
+   {
+    "label": "피아노(고급)(주3회)",
+    "price": 120000
+   },
+   {
+    "label": "피아노(고급)(주2회)",
+    "price": 120000
+   },
+   {
+    "label": "피아노(고급)(주1회)",
+    "price": 110000
+   }
+  ],
+  "addrRoad": "대구광역시 군위군 군위읍 중앙4길 7",
+  "addrDetail": "",
+  "addrFull": "대구광역시 군위군 군위읍 중앙4길 7",
+  "zip": "43115",
+  "tel": "054-383-4243",
+  "estbl": "20070828",
+  "reg": "20070828",
+  "load": "20250914",
+  "lat": 36.237444,
+  "lng": 128.566294
+ },
+ {
+  "id": "3000037395",
+  "name": "케이쌤학원",
+  "zone": "군위군",
+  "dong": "군위읍",
+  "insti": "학원",
+  "realm": "intl",
+  "realmLabel": "국제화",
+  "realmOfficial": "국제화",
+  "ord": "국제",
+  "course": "어학(성인)",
+  "courseList": "국제,어학(성인)",
+  "status": "개원",
+  "capacity": 0,
+  "tuitionOpen": true,
+  "tuition": [],
+  "addrRoad": "대구광역시 군위군 군위읍 중앙3길 7",
+  "addrDetail": "1층",
+  "addrFull": "대구광역시 군위군 군위읍 중앙3길 7, 1층",
+  "zip": "43117",
+  "tel": "010-8955-9335",
+  "estbl": "20241024",
+  "reg": "20241024",
+  "load": "20250824",
+  "lat": 36.234518,
+  "lng": 128.565715
+ }
+]
