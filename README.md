@@ -62,7 +62,8 @@ daegu-hakwon-web/
 │  ├─ fetch_neis_daegu.py     # 나이스 Open API → data/daegu_academies.json (+ --csv)
 │  └─ geocode_kakao.py        # 카카오 Local API 주소→좌표 (체크포인트 재개)
 ├─ supabase/
-│  └─ schema.sql              # academies · reviews · reports + RLS
+│  ├─ schema.sql              # academies · reviews · reports · search_logs + RLS
+│  └─ upgrade_v2.sql          # 기존 프로젝트용 업그레이드(영수증 후기 · receipts 버킷 · search_logs)
 ├─ data/                      # 수집 산출물 저장 위치 (gitignore)
 └─ src/
    ├─ app/
@@ -71,8 +72,9 @@ daegu-hakwon-web/
    │  ├─ globals.css
    │  └─ api/
    │     ├─ academies/route.ts       # GET 학원 목록(필터·페이지네이션) — 추후 앱 재사용
-   │     ├─ reviews/route.ts         # GET/POST 자체 학부모 후기
+   │     ├─ reviews/route.ts         # GET/POST 영수증 인증 자체 학부모 후기
    │     ├─ reports/route.ts         # POST 차량·학원 정보 제보
+   │     ├─ track/route.ts           # POST 검색·필터·학원 조회 비공개 로그(search_logs)
    │     └─ naver-reviews/route.ts   # GET 네이버 블로그 후기 검색
    ├─ components/
    │  ├─ Header.tsx                  # 📚 맹모 · 학원 모아보기 / @mangmo_edu 인스타 / 학원·차량 제보
@@ -90,6 +92,7 @@ daegu-hakwon-web/
    └─ lib/
       ├─ types.ts / constants.ts / format.ts / filter.ts
       ├─ academies.ts                # Supabase 조회 + 샘플 폴백 + 행 변환
+      ├─ track.ts                    # 방문자 검색·필터·조회 로그 전송(fire-and-forget)
       └─ supabase-server.ts          # API 라우트용 Supabase 클라이언트
 ```
 
@@ -151,7 +154,10 @@ python3 scripts/geocode_kakao.py --force         # 좌표가 있어도 전체 �
    - `academies` (학원, `sido_code`/`sido_name`/`shuttle_bus`/`lat`/`lng`/`tuition_items` JSONB 등)
    - `reviews` (자체 학부모 후기: 별점·한줄평·내용·작성일)
    - `reports` (차량 운행 여부/학원 정보 제보)
-   - RLS 정책: 누구나 읽기(academies·reviews), 후기·제보는 누구나 insert (읽기/수정은 대시보드에서)
+   - RLS 정책: 누구나 읽기(academies, 승인된 reviews), 후기·제보·조회로그는 누구나 insert (그 외 읽기/수정은 대시보드에서)
+   - **이미 예전 `schema.sql`을 실행한 프로젝트**라면 `supabase/upgrade_v2.sql`을 한 번 더 실행하세요.
+     (`reviews.receipt_url`·`approved` 추가, 비공개 Storage `receipts` 버킷, `search_logs` 테이블)
+   - 후기 승인: Table Editor → `reviews` → `approved` 체크 또는 `update public.reviews set approved = true where id = '후기 uuid';`
 3. 데이터 넣기 — `fetch_neis_daegu.py --csv data/daegu_academies.csv`로 만든 CSV(헤더가 `academies` 컬럼명과 동일)를
    **Table Editor → academies → Import data from CSV**로 올립니다. (좌표까지 포함하려면 geocode 후 CSV 생성)
 4. 대시보드 → **Project Settings → API**에서 URL과 `anon public` 키를 복사해 `.env.local`(및 Vercel 환경변수)에 넣습니다.
@@ -192,7 +198,8 @@ python3 scripts/geocode_kakao.py --force         # 좌표가 있어도 전체 �
 - **검색**: 학원명·과목·주소·구·군·분야 등을 공백 단위 실시간 검색 (예: `수성구 피아노`)
 - **필터**: 구·군 / 분야(입시·보습·예능·국제화) / 차량(전체·운행·운행 안 함·미확인)
 - **목록 보기 ↔ 지도 보기**: 카카오맵 마커 클릭(또는 옆 목록 클릭) → 상세 시트
-- **상세 시트**: 분야·구분·상태·차량 배지, 주소, 전화 걸기(`tel:`), 공식 수강료 표, 학원 정보(정원·설립일·데이터 기준일 등), 차량 운행 상태 + 제보 버튼, 자체 후기 목록·작성, 네이버 지도 후기 링크, 네이버 블로그 후기 검색
+- **상세 시트**: 분야·구분·상태·차량 배지, 주소, 전화 걸기(`tel:`), 공식 수강료 표, 학원 정보(정원·설립일·데이터 기준일 등), 차량 운행 상태 + 제보 버튼, 자체 후기 목록·작성(영수증 사진 필수 → 운영진 승인 후 게시, 공개 후기엔 `영수증 인증` 배지), 네이버 지도 후기 링크, 네이버 블로그 후기 검색
+- **방문 통계**: Vercel Analytics(`@vercel/analytics`)로 방문자 수 집계 + 검색어·필터·학원 조회는 `search_logs`에 비공개 기록(일반 방문자는 조회 불가, Supabase Table Editor에서만 열람)
 - **제보 모달**: 제보 유형(차량 운행 여부 / 학원 정보 수정 / 새 학원 제보), 학원명, 구·군, 차량 여부, 내용, 연락처(선택)
 
 ### API 라우트
@@ -200,8 +207,9 @@ python3 scripts/geocode_kakao.py --force         # 좌표가 있어도 전체 �
 | 라우트 | 메서드 | 설명 |
 | --- | --- | --- |
 | `/api/reviews?academyId=` | GET | 자체 후기 목록. Supabase 미설정 시 `{configured:false, items:[]}` |
-| `/api/reviews` | POST | 자체 후기 작성 (`academyId, rating(1~5), headline, content, authorName`) |
+| `/api/reviews` | POST | 영수증 인증 후기 접수 (multipart/form-data: `academyId, rating(1~5), headline, content, authorName, receipt` 이미지 5MB 이하) → `receipts` 버킷 업로드 후 `approved=false`로 저장 |
 | `/api/reports` | POST | 제보 (`reportType: shuttle_bus\|info_fix\|new_academy, academyName, zone, shuttleBus, content, contact`) |
+| `/api/track` | POST | 비공개 통계 로그 (`event: search\|filter\|view_academy` → `search_logs` insert 전용) |
 | `/api/naver-reviews?name=&zone=` | GET | 네이버 블로그 검색 API 상위 5건. 미설정 시 `{configured:false, items:[], blogSearchUrl}` |
 | `/api/academies?q=&zone=&realm=&shuttle=&limit=&offset=` | GET | 학원 목록(필터·페이지네이션) — 추후 앱에서 재사용 |
 

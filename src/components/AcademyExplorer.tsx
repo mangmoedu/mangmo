@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   AGE_OPTIONS,
   ageMeta,
@@ -18,6 +18,7 @@ import {
   type SubjectOption,
 } from '@/lib/subjects';
 import { formatCount } from '@/lib/format';
+import { trackEvent, type TrackFilterType } from '@/lib/track';
 import type { Academy, ShuttleFilter } from '@/lib/types';
 import AcademyCard from './AcademyCard';
 import AcademyDetailSheet from './AcademyDetailSheet';
@@ -155,16 +156,75 @@ export default function AcademyExplorer({ academies, source }: AcademyExplorerPr
     setFilter((prev) => ({ ...prev, ...patch }));
   }, []);
 
+  // ── 비공개 검색·필터 로그 (fire-and-forget: 실패해도 화면에 영향 없음) ──
+  const lastTrackedKeyword = useRef('');
+  useEffect(() => {
+    const keyword = filter.query.trim().slice(0, 100);
+    if (keyword.length === 0) {
+      lastTrackedKeyword.current = '';
+      return;
+    }
+    // 디바운스: 입력을 잠시 멈추고 1글자 이상 실제 검색이 됐을 때만 기록
+    const timer = window.setTimeout(() => {
+      if (lastTrackedKeyword.current === keyword) return;
+      lastTrackedKeyword.current = keyword;
+      trackEvent({ event: 'search', keyword });
+    }, 700);
+    return () => window.clearTimeout(timer);
+  }, [filter.query]);
+
+  const trackFilter = useCallback((filterType: TrackFilterType, value: string) => {
+    trackEvent({ event: 'filter', filterType, value: value || '전체' });
+  }, []);
+
   // 구·군 / 과목 / 연령: 다중 선택 토글 (선택이 0개가 되면 빈 배열 = 전체)
-  const toggleZone = useCallback((zone: string) => {
-    setFilter((prev) => ({ ...prev, zones: toggleSelection(prev.zones, zone) }));
-  }, []);
-  const toggleSubject = useCallback((subject: SubjectKey) => {
-    setFilter((prev) => ({ ...prev, subjects: toggleSelection(prev.subjects, subject) }));
-  }, []);
-  const toggleAge = useCallback((age: AgeKey) => {
-    setFilter((prev) => ({ ...prev, ages: toggleSelection(prev.ages, age) }));
-  }, []);
+  const toggleZone = useCallback(
+    (zone: string) => {
+      const next = toggleSelection(filter.zones, zone);
+      setFilter((prev) => ({ ...prev, zones: next }));
+      trackFilter('zone', next.join(', '));
+    },
+    [filter.zones, trackFilter],
+  );
+  const clearZones = useCallback(() => {
+    setFilter((prev) => ({ ...prev, zones: [] }));
+    trackFilter('zone', '전체');
+  }, [trackFilter]);
+
+  const toggleSubject = useCallback(
+    (subject: SubjectKey) => {
+      const next = toggleSelection(filter.subjects, subject);
+      setFilter((prev) => ({ ...prev, subjects: next }));
+      trackFilter('subject', next.map((key) => subjectMeta(key).label).join(', '));
+    },
+    [filter.subjects, trackFilter],
+  );
+  const clearSubjects = useCallback(() => {
+    setFilter((prev) => ({ ...prev, subjects: [] }));
+    trackFilter('subject', '전체');
+  }, [trackFilter]);
+
+  const toggleAge = useCallback(
+    (age: AgeKey) => {
+      const next = toggleSelection(filter.ages, age);
+      setFilter((prev) => ({ ...prev, ages: next }));
+      trackFilter('age', next.map((key) => ageMeta(key).label).join(', '));
+    },
+    [filter.ages, trackFilter],
+  );
+  const clearAges = useCallback(() => {
+    setFilter((prev) => ({ ...prev, ages: [] }));
+    trackFilter('age', '전체');
+  }, [trackFilter]);
+
+  const changeShuttle = useCallback(
+    (shuttle: ShuttleFilter) => {
+      setFilter((prev) => ({ ...prev, shuttle }));
+      const label = SHUTTLE_FILTER_OPTIONS.find((option) => option.value === shuttle)?.label ?? shuttle;
+      trackFilter('shuttle', label);
+    },
+    [trackFilter],
+  );
 
   const resetFilter = useCallback(() => {
     setFilter(DEFAULT_FILTER);
@@ -183,7 +243,20 @@ export default function AcademyExplorer({ academies, source }: AcademyExplorerPr
     setReportOpen(false);
     setReportAcademy(null);
   }, []);
-  const handleSelect = useCallback((id: string) => setSelectedId(id), []);
+  const openAcademy = useCallback((academy: Academy) => {
+    setSelectedId(academy.id);
+    trackEvent({ event: 'view_academy', academyId: academy.id, academyName: academy.name });
+  }, []);
+  const handleSelect = useCallback(
+    (id: string) => {
+      setSelectedId(id);
+      const academy = academies.find((item) => item.id === id);
+      if (academy) {
+        trackEvent({ event: 'view_academy', academyId: academy.id, academyName: academy.name });
+      }
+    },
+    [academies],
+  );
 
   const hasActiveFilter =
     filter.query.trim() !== '' ||
@@ -291,7 +364,7 @@ export default function AcademyExplorer({ academies, source }: AcademyExplorerPr
             <FilterRow label="구·군">
               <Chip
                 active={filter.zones.length === 0}
-                onClick={() => updateFilter({ zones: [] })}
+                onClick={clearZones}
                 title="전체 구·군 보기 (선택 해제)"
               >
                 전체
@@ -310,7 +383,7 @@ export default function AcademyExplorer({ academies, source }: AcademyExplorerPr
             <FilterRow label="과목">
               <Chip
                 active={filter.subjects.length === 0}
-                onClick={() => updateFilter({ subjects: [] })}
+                onClick={clearSubjects}
                 title="전체 과목 보기 (선택 해제)"
               >
                 전체
@@ -342,7 +415,7 @@ export default function AcademyExplorer({ academies, source }: AcademyExplorerPr
             <FilterRow label="연령">
               <Chip
                 active={filter.ages.length === 0}
-                onClick={() => updateFilter({ ages: [] })}
+                onClick={clearAges}
                 title="전체 연령 보기 (선택 해제)"
               >
                 전체
@@ -376,7 +449,7 @@ export default function AcademyExplorer({ academies, source }: AcademyExplorerPr
                 <Chip
                   key={option.value}
                   active={filter.shuttle === option.value}
-                  onClick={() => updateFilter({ shuttle: option.value })}
+                  onClick={() => changeShuttle(option.value)}
                 >
                   {option.label}
                 </Chip>
@@ -436,7 +509,7 @@ export default function AcademyExplorer({ academies, source }: AcademyExplorerPr
               <ul className="mt-3 grid gap-3 sm:grid-cols-2">
                 {visible.map((academy) => (
                   <li key={academy.id}>
-                    <AcademyCard academy={academy} onOpen={() => setSelectedId(academy.id)} />
+                    <AcademyCard academy={academy} onOpen={() => openAcademy(academy)} />
                   </li>
                 ))}
               </ul>

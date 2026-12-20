@@ -73,11 +73,15 @@ create table if not exists public.reviews (
   headline text not null check (char_length(headline) between 1 and 80),   -- 한줄평
   content text not null default '' check (char_length(content) <= 2000),   -- 내용
   author_name text not null default '학부모' check (char_length(author_name) <= 30),
+  receipt_url text,                                                        -- 영수증 사진 (Storage 'receipts' 버킷 경로/URL)
+  approved boolean not null default false,                                 -- 운영진 승인 여부 (false = 승인 전 비공개)
   created_at timestamptz not null default now()                            -- 작성일
 );
 
 create index if not exists reviews_academy_created_idx
   on public.reviews (academy_id, created_at desc);
+create index if not exists reviews_academy_approved_created_idx
+  on public.reviews (academy_id, approved, created_at desc);
 
 -- ───────────────────────────────────────────────────────────────────────
 -- 3. reports — 차량 운행 여부 / 학원 정보 제보
@@ -100,6 +104,28 @@ create table if not exists public.reports (
 
 create index if not exists reports_status_created_idx on public.reports (status, created_at desc);
 create index if not exists reports_academy_idx on public.reports (academy_id);
+
+-- ───────────────────────────────────────────────────────────────────────
+-- 3-1. search_logs — 방문자 검색·필터·학원 조회 비공개 로그
+--      anon은 insert만 가능(select 권한·정책 없음) → 대시보드 Table Editor에서만 열람
+-- ───────────────────────────────────────────────────────────────────────
+create table if not exists public.search_logs (
+  id uuid primary key default gen_random_uuid(),
+  event_type text not null
+    check (event_type in ('search', 'filter', 'view_academy')),           -- search | filter | view_academy
+  keyword text not null default '' check (char_length(keyword) <= 100),
+  filter_type text not null default ''
+    check (filter_type in ('', 'zone', 'subject', 'age', 'shuttle')),
+  filter_value text not null default '' check (char_length(filter_value) <= 200),
+  academy_id text not null default '' check (char_length(academy_id) <= 40),
+  academy_name text not null default '' check (char_length(academy_name) <= 120),
+  created_at timestamptz not null default now()
+);
+
+create index if not exists search_logs_event_created_idx
+  on public.search_logs (event_type, created_at desc);
+create index if not exists search_logs_created_idx
+  on public.search_logs (created_at desc);
 
 -- ───────────────────────────────────────────────────────────────────────
 -- 4. updated_at 자동 갱신 트리거
@@ -126,11 +152,14 @@ create trigger academies_set_updated_at
 alter table public.academies enable row level security;
 alter table public.reviews enable row level security;
 alter table public.reports enable row level security;
+alter table public.search_logs enable row level security;
 
 grant usage on schema public to anon, authenticated;
 grant select on public.academies to anon, authenticated;
 grant select, insert on public.reviews to anon, authenticated;
 grant insert on public.reports to anon, authenticated;
+revoke all on table public.search_logs from anon, authenticated;
+grant insert on table public.search_logs to anon, authenticated;
 
 -- academies: 누구나 읽기 (쓰기는 대시보드/서비스 롤에서만 — 별도 정책 없음)
 drop policy if exists "academies are publicly readable" on public.academies;
@@ -138,18 +167,21 @@ create policy "academies are publicly readable"
   on public.academies for select
   using (true);
 
--- reviews: 누구나 읽기 + 작성(insert)
+-- reviews: 승인된 후기만 누구나 읽기 + 영수증 첨부 후 작성(insert, 승인 대기 상태로만)
 drop policy if exists "reviews are publicly readable" on public.reviews;
 create policy "reviews are publicly readable"
   on public.reviews for select
-  using (true);
+  using (approved = true);
 
 drop policy if exists "anyone can write a review" on public.reviews;
 create policy "anyone can write a review"
   on public.reviews for insert
   to anon, authenticated
   with check (
-    rating between 1 and 5
+    approved = false
+    and receipt_url is not null
+    and char_length(receipt_url) between 1 and 600
+    and rating between 1 and 5
     and char_length(headline) between 1 and 80
     and char_length(content) <= 2000
     and char_length(author_name) <= 30
@@ -167,7 +199,49 @@ create policy "anyone can submit a report"
     and char_length(contact) <= 100
   );
 
+-- search_logs: 누구나 로그(insert)만 가능, 읽기는 대시보드에서 (select 정책 없음)
+drop policy if exists "anyone can log search events" on public.search_logs;
+create policy "anyone can log search events"
+  on public.search_logs for insert
+  to anon, authenticated
+  with check (
+    event_type in ('search', 'filter', 'view_academy')
+    and char_length(keyword) <= 100
+    and filter_type in ('', 'zone', 'subject', 'age', 'shuttle')
+    and char_length(filter_value) <= 200
+    and char_length(academy_id) <= 40
+    and char_length(academy_name) <= 120
+  );
+
 -- ───────────────────────────────────────────────────────────────────────
--- 6. (참고) 원격 수정 예시 — 차량 제보를 학원 정보에 반영할 때
---    update public.academies set shuttle_bus = 'yes' where id = '9798';
+-- 5-1. Storage 'receipts' 버킷 — 영수증 사진 (비공개)
+--      anon/authenticated는 업로드(insert)만 가능, 읽기(select) 정책 없음
+--      → 운영자는 대시보드 Storage → receipts 에서만 확인
+-- ───────────────────────────────────────────────────────────────────────
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values (
+  'receipts',
+  'receipts',
+  false,
+  5242880,
+  array['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/heic', 'image/heif']
+)
+on conflict (id) do update
+  set public = false,
+      file_size_limit = 5242880,
+      allowed_mime_types = array['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/heic', 'image/heif'];
+
+drop policy if exists "receipts: anyone can upload" on storage.objects;
+create policy "receipts: anyone can upload"
+  on storage.objects for insert
+  to anon, authenticated
+  with check (bucket_id = 'receipts');
+
+-- ───────────────────────────────────────────────────────────────────────
+-- 6. (참고) 운영자 수동 작업 예시
+--    · 차량 제보 반영: update public.academies set shuttle_bus = 'yes' where id = '9798';
+--    · 후기 승인    : update public.reviews set approved = true where id = '후기 uuid';
+--    · 승인 대기 목록: select id, academy_id, headline, receipt_url, created_at
+--                       from public.reviews where approved = false order by created_at desc;
+--    · 비공개 통계   : Table Editor → search_logs
 -- ───────────────────────────────────────────────────────────────────────

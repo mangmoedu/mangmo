@@ -72,6 +72,10 @@ export interface Review {
   authorName: string;
   /** 작성일 ISO 8601 */
   createdAt: string;
+  /** 영수증 사진 주소(경로). 값이 있으면 '영수증 인증' 배지 표시 */
+  receiptUrl?: string | null;
+  /** 운영진 승인 여부 (공개 목록에는 승인된 후기만 노출) */
+  approved?: boolean;
 }
 
 /** 제보 유형: 차량 운행 여부 | 학원 정보 수정 | 새 학원 제보 */
