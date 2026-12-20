@@ -5,7 +5,7 @@ export const INSTAGRAM_URL = 'https://www.instagram.com/mangmo_edu';
 export const BRAND = {
   title: '📚 맹모 · 학원 모아보기',
   pageTitle: '맹모 · 학원 모아보기',
-  subtitle: '대구 교육 정보 큐레이션 · 수성구 맹모가 모은 전국 학원·수강료·후기 (대구 우선 오픈)',
+  subtitle: '대구 교육 정보 큐레이션 · 맹모가 모은 전국 학원·수강료·후기',
   description:
     '수성구 맹모가 큐레이션하는 학원·수강료·후기 모아보기. 대구 전 지역 학원·교습소의 공식 수강료, 위치, 차량 운행 정보와 학부모 후기를 한곳에서 확인하세요.',
 } as const;
