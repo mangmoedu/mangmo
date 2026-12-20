@@ -32,7 +32,7 @@ function InfoRow({ term, value }: { term: string; value: string }) {
   );
 }
 
-/** 학원 상세 시트/패널 — 공식 수강료 · 전화 · 차량 · 자체 후기 · 네이버 후기 */
+/** 학원 상세 시트/패널 — 공식 수강료 · 전화 · 자체 후기 · 네이버 후기 · 차량 */
 export default function AcademyDetailSheet({ academy, onClose, onReport }: AcademyDetailSheetProps) {
   const realm = realmMeta(academy.realm);
   const subjects = getAcademySubjects(academy).map(subjectMeta);
@@ -151,43 +151,10 @@ export default function AcademyDetailSheet({ academy, onClose, onReport }: Acade
 
         {/* 주소 */}
         <section className="mt-4 rounded-2xl bg-cream-100 p-4">
-          <div className="flex items-start justify-between gap-3">
-            <div className="min-w-0">
-              <p className="text-[11px] font-semibold text-navy-400">주소</p>
-              <p className="mt-1 text-sm leading-relaxed text-navy-700">
-                {academy.addrFull || academy.addrRoad || '등록된 주소가 없어요'}
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => onReport(academy)}
-              className="inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-full border border-cream-300 bg-white px-3.5 text-xs font-semibold text-navy-700 transition hover:border-forest-300 hover:text-forest-700 active:scale-[0.97]"
-            >
-              <PlusIcon className="h-3.5 w-3.5" />
-              정보 수정
-            </button>
-          </div>
-        </section>
-
-        {/* 차량 운행 */}
-        <section className="mt-4 rounded-2xl border border-cream-200 bg-white p-4">
-          <div className="flex items-start justify-between gap-3">
-            <div className="min-w-0">
-              <h3 className="text-sm font-extrabold text-navy">🚌 차량 운행</h3>
-              <p className="mt-1 text-sm leading-relaxed text-navy-600">{shuttle.description}</p>
-            </div>
-            <span className={`shrink-0 rounded-full border px-2.5 py-1 text-xs font-semibold ${shuttle.badgeClass}`}>
-              {shuttle.label}
-            </span>
-          </div>
-          <button
-            type="button"
-            onClick={() => onReport(academy)}
-            className="mt-3 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-2xl bg-navy-800 px-4 text-sm font-semibold text-white transition hover:bg-navy-900 active:scale-[0.98]"
-          >
-            <PlusIcon className="h-4 w-4" />
-            차량 운행 정보 제보하기
-          </button>
+          <p className="text-[11px] font-semibold text-navy-400">주소</p>
+          <p className="mt-1 text-sm leading-relaxed text-navy-700">
+            {academy.addrFull || academy.addrRoad || '등록된 주소가 없어요'}
+          </p>
         </section>
 
         {/* 학원 정보 */}
@@ -260,8 +227,29 @@ export default function AcademyDetailSheet({ academy, onClose, onReport }: Acade
         {/* 자체 학부모 후기 */}
         <ReviewSection academy={academy} />
 
-        {/* 네이버 블로그 후기 */}
+        {/* 네이버 후기 */}
         <NaverReviews academy={academy} />
+
+        {/* 차량 운행 (맨 아래) */}
+        <section className="mt-5 rounded-2xl border border-cream-200 bg-white p-4">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <h3 className="text-sm font-extrabold text-navy">🚌 차량 운행</h3>
+              <p className="mt-1 text-sm leading-relaxed text-navy-600">{shuttle.description}</p>
+            </div>
+            <span className={`shrink-0 rounded-full border px-2.5 py-1 text-xs font-semibold ${shuttle.badgeClass}`}>
+              {shuttle.label}
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={() => onReport(academy)}
+            className="mt-3 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-2xl bg-navy-800 px-4 text-sm font-semibold text-white transition hover:bg-navy-900 active:scale-[0.98]"
+          >
+            <PlusIcon className="h-4 w-4" />
+            차량 운행 정보 제보하기
+          </button>
+        </section>
       </div>
     </ModalShell>
   );

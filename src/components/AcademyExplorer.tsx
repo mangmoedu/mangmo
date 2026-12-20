@@ -179,7 +179,6 @@ export default function AcademyExplorer({ academies, source }: AcademyExplorerPr
     setReportAcademy(academy);
     setReportOpen(true);
   }, []);
-  const openGeneralReport = useCallback(() => openReport(null), [openReport]);
   const closeReport = useCallback(() => {
     setReportOpen(false);
     setReportAcademy(null);
@@ -195,7 +194,7 @@ export default function AcademyExplorer({ academies, source }: AcademyExplorerPr
 
   return (
     <div className="min-h-dvh bg-cream">
-      <Header onReport={openGeneralReport} />
+      <Header />
 
       <main className="mx-auto w-full max-w-5xl px-4 pb-[calc(env(safe-area-inset-bottom,0px)+3rem)] pt-4 sm:px-6 sm:pt-6">
         {/* 히어로 요약 */}
